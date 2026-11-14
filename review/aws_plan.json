@@ -2,17 +2,19 @@
   "status": "prepared_not_launched",
   "account_id": "884776996556",
   "region": "us-west-2",
-  "instance_type": "r7i.2xlarge",
-  "vcpus": 8,
-  "memory_gib": 64,
-  "workers": 4,
+  "account_plan_required": "FREE",
+  "free_tier_instance_eligible": true,
+  "instance_type": "m7i-flex.large",
+  "vcpus": 2,
+  "memory_gib": 8,
+  "workers": 2,
   "ebs_gib": 150,
   "max_instance_hours": 24,
   "worker_command_timeout_hours": 22,
   "compute_price": {
-    "usd": 0.5292,
+    "usd": 0.09576,
     "unit": "Hrs",
-    "description": "$0.5292 per On Demand Linux r7i.2xlarge Instance Hour",
+    "description": "$0.09576 per On Demand Linux m7i-flex.large Instance Hour",
     "effective_date": "2026-11-01T00:00:00Z"
   },
   "ebs_price": {
@@ -22,9 +24,9 @@
     "effective_date": "2026-11-01T00:00:00Z"
   },
   "public_ipv4_usd_per_hour": 0.005,
-  "max_24h_compute_ebs_ipv4_estimate_usd": 13.215320547945206,
-  "requested_budget_usd": 20,
-  "cost_limits": "24-hour external termination schedule plus OS timer; estimate excludes tax, S3 storage/requests and does not constitute an AWS invoice-level hard cap.",
+  "max_24h_compute_ebs_ipv4_estimate_usd": 2.8127605479452056,
+  "requested_budget_usd": 5,
+  "cost_limits": "Use existing free-plan credits only; never upgrade the account. 24-hour external termination plus OS timer; excludes S3 storage/requests and is not an invoice-level hard cap.",
   "source_release": "2026-10-21.0",
   "source_rows": 2533842612,
   "source_shards": 512,
@@ -35,15 +37,15 @@
   "vpc_id": "vpc-0ec36e444e17b33eb",
   "subnet_id": "subnet-0ba61e0246b49f03a",
   "artifact_bucket": "jianzbit-wildfire-884776996556-usw2",
-  "run_prefix": "20261114-global-8083c31e-7f2d7b76",
+  "run_prefix": "20261114-global-8083c31e-9b2b1533",
   "bundle": {
     "path": "review/aws_runtime/job.tar.gz",
-    "bytes": 82731494,
-    "sha256": "7f2d7b763468739c70c976f54dd6dee553895b4e18635a91c07cd4daa8a1aefc"
+    "bytes": 82732861,
+    "sha256": "9b2b1533fad714c8217d9847923e4ae381f463c57d12b2d1c9ecb544e58a5df7"
   },
   "template": {
     "path": "review/aws_runtime/cloudformation.json",
-    "sha256": "b76fb8a8df1e4797b7ae1602590a39f61f42fa823d1e27fbc64a48e6e16ee4ba"
+    "sha256": "e32e5472e1dcdaad973aee16ba1f8093f662319eaec068470549e2aa3ebc66e2"
   },
   "bundle_files": [
     {
@@ -88,7 +90,7 @@
     },
     {
       "path": "scripts/audit_global_ids.py",
-      "sha256": "7acfe0482b810545bde6a8c6245116be1ed0ab8fc5b1d760621a7ff688f3c86a"
+      "sha256": "0796d15c08fcf6ea755b53039565b52f158d617605ef71396930af128648f90b"
     },
     {
       "path": "scripts/audit_sources.py",
@@ -96,7 +98,7 @@
     },
     {
       "path": "scripts/aws_user_data.sh",
-      "sha256": "65ea9eebb00cf28c041d68054240327d88ea9775d2019b5a8a41acf18e8a29a8"
+      "sha256": "07dde1b15ce882f489aa8e5007ffa82487b4b2a3941042d46ad917445e245782"
     },
     {
       "path": "scripts/compare_return_periods.py",
@@ -104,7 +106,7 @@
     },
     {
       "path": "scripts/deploy_aws.py",
-      "sha256": "a8571e7e10f207c8edd3b49e53129c82c1aaf6473cc674e80018d83f57119b04"
+      "sha256": "b67bac8cf29177e8d046563728c7b42ee26fda035335f194f8c86f92cc55238a"
     },
     {
       "path": "scripts/fwi_threshold.py",
@@ -128,7 +130,7 @@
     },
     {
       "path": "scripts/prepare_aws.py",
-      "sha256": "b2b9cb989208b393d8fd3f2ae9702507f252b8045f8edb71ba0961bfba461442"
+      "sha256": "db4deaf19cc33f70891b09e9ab4ce443398b9bbaa33c52f999e0276e401a3789"
     },
     {
       "path": "scripts/run_global.py",
@@ -156,11 +158,11 @@
     },
     {
       "path": "tests/test_global_delivery.py",
-      "sha256": "e78d781eec5b924f3ae3611a7f0c9b2112eac35cf2e05aa1259f9d513632e86c"
+      "sha256": "592bce22ff8166e3f577e76806d7dcfd9009c9d4b240533db792ff291a1dca26"
     },
     {
       "path": "tests/test_global_ids.py",
-      "sha256": "ee1f77043aa4eeb52de13b0c23d614d9a341a2a2ed914382a6ae2c01ed0ae69f"
+      "sha256": "3a267151c491b6d04f2ea43904707b238607b9a10ab132f3c84ba94cd32477ca"
     },
     {
       "path": "tests/test_pilot.py",
@@ -171,7 +173,7 @@
       "sha256": "ea18d370ad8f4313524eb4a01ebaafc0c09bc9734922a1aabef0bc2b962da25d"
     }
   ],
-  "prepared_at_utc": "2026-11-14T20:55:13.267077+00:00",
+  "prepared_at_utc": "2026-11-14T21:06:25.815966+00:00",
   "outputs": [
     "One combined global hazard/exposure map",
     "Country and cell building counts/shares with unknown coverage",
@@ -181,10 +183,10 @@
   "privacy": "Private owner account S3, private jianzbit GitHub staging; no BIT transfer or merge.",
   "cloudformation_template_validation": "passed",
   "cloudformation": {
-    "stack_name": "jianzbit-wildfire-7f2d7b7634",
-    "change_set_arn": "arn:aws:cloudformation:us-west-2:884776996556:changeSet/review-before-paid-execution/5f2e882f-40c8-4820-aa75-094e01e19351",
-    "stack_arn": "arn:aws:cloudformation:us-west-2:884776996556:stack/jianzbit-wildfire-7f2d7b7634/b0b0f440-e06d-11f1-88aa-06395501dcfd",
-    "terminate_at_utc": "2026-11-15T20:55:13",
+    "stack_name": "jianzbit-wildfire-9b2b1533fa",
+    "change_set_arn": "arn:aws:cloudformation:us-west-2:884776996556:changeSet/review-before-paid-execution/5c67c6bd-1093-4a63-8d42-677a7510f8f6",
+    "stack_arn": "arn:aws:cloudformation:us-west-2:884776996556:stack/jianzbit-wildfire-9b2b1533fa/419bd780-e06f-11f1-a776-06e1cc5c4d4f",
+    "terminate_at_utc": "2026-11-15T21:06:26",
     "state": "review_change_set_available_not_executed"
   }
 }

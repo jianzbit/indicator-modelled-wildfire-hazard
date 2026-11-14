@@ -16,7 +16,7 @@ The [code and pilot review](docs/CODE_REVIEW.md) fixes input identity checks and
 
 The selected global product uses the **source-integrated CSIRO classes**, combining RP2/RP10/RP30 into one four-class exposure map. It does not use the earlier uniform FWI >20 comparison as its primary definition.
 
-The pinned global frame contains **2,533,842,612 source building rows in 512 shards**. Metadata, all 219 territorial country features, a complete real five-million-row shard benchmark and an exact 128-bit UUID audit benchmark are prepared. A resumable, bounded-memory global runner and a bounded AWS configuration are available. **The full global computation has not been launched; the paid AWS step awaits an explicit budget.** This is preparation and computational evidence, not a completed global estimate.
+The pinned global frame contains **2,533,842,612 source building rows in 512 shards**. Metadata, all 219 territorial country features, a complete real five-million-row shard benchmark and an exact 128-bit UUID audit benchmark are prepared. The user chose to keep the AWS Free plan: the revised proposal uses a compatible **2-vCPU/8-GiB `m7i-flex.large`**, two shard tasks, bounded radix ID sorting and a US$5 credit attempt budget with 24-hour termination controls. **No complete global estimate is claimed.** The current deployment/progress receipts distinguish preparation, active execution and completion.
 
 Read [global method, validation and AWS execution](docs/GLOBAL_RUN.md), [the prepared AWS plan](review/aws_plan.json), and [the source manifest](data/source/global/building_manifest.json). All development remains in this private personal repository; the draft PR is not merged into BIT.
 

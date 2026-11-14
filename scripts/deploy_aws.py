@@ -24,6 +24,14 @@ def main():
         raise ValueError("Plan exceeds the supplied budget; revise the plan before executing.")
     if aws("sts", "get-caller-identity")["Account"] != plan["account_id"]:
         raise ValueError("AWS account differs from the reviewed plan.")
+    account_plan = aws("freetier", "get-account-plan-state", "--region", "us-east-1")
+    if account_plan["accountPlanType"] != "FREE" or account_plan["accountPlanStatus"] != "ACTIVE":
+        raise ValueError("User requires the active free plan; no automatic account upgrade is authorized.")
+    if account_plan["accountPlanRemainingCredits"]["amount"] < args.budget_usd:
+        raise ValueError("Remaining free-plan credits are below the declared attempt budget.")
+    instance = aws("ec2", "describe-instance-types", "--region", plan["region"], "--instance-types", plan["instance_type"])["InstanceTypes"][0]
+    if not instance.get("FreeTierEligible"):
+        raise ValueError("Instance is not free-plan eligible; refusing to upgrade the account.")
     if datetime.now(timezone.utc) >= datetime.fromisoformat(plan["cloudformation"]["terminate_at_utc"]).replace(tzinfo=timezone.utc):
         raise ValueError("Termination deadline has expired; prepare a fresh bounded change set.")
     for receipt in [plan["bundle"], plan["template"]]:

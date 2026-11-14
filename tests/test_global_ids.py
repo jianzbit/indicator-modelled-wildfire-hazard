@@ -31,3 +31,14 @@ def test_uuid_conversion_rejects_noncanonical_ids_and_audit_rejects_changed_part
     (tmp_path / "part.bin").write_bytes(b"changed" * 2 + b"xx")
     with pytest.raises(ValueError, match="hash"):
         audit_uuid_files([part], tmp_path, 1, "identity")
+
+
+def test_radix_audit_bounds_memory_and_handles_skewed_prefixes_and_duplicates(tmp_path):
+    values = ["00000000-0000-0000-0000-000000000000", "00000000-0000-0000-0000-000000000001",
+        "00000000-0000-0000-0000-000000000001", "ffffffff-ffff-ffff-ffff-ffffffffffff"]
+    part = save_uuid_bytes(pa.array(values), tmp_path / "skewed.bin")
+    audit = audit_uuid_files([part], tmp_path, 4, "skew", max_leaf_bytes=16)
+    assert audit["exact_distinct_uuid_ids"] == 3
+    assert audit["duplicate_extra_rows"] == 1
+    assert audit["largest_sorted_leaf_bytes"] <= 16
+    assert audit["radix_depth_max"] == 16

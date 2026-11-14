@@ -15,7 +15,7 @@ from run_singapore import sha256
 def test_aws_template_has_scoped_external_termination_and_no_inbound_access():
     resources = template()["Resources"]
     instance = resources["ComputeInstance"]["Properties"]
-    assert instance["InstanceType"] == "r7i.2xlarge"
+    assert instance["InstanceType"] == "m7i-flex.large"
     assert instance["InstanceInitiatedShutdownBehavior"] == "terminate"
     assert instance["MetadataOptions"]["HttpTokens"] == "required"
     disk = instance["BlockDeviceMappings"][0]["Ebs"]

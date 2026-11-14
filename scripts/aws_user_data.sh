@@ -13,7 +13,7 @@ finish() {
   set +e
   printf '{"exit_code":%s}\n' "$job_status" > completion.json
   aws s3 sync results/global 's3://${ArtifactBucket}/${RunPrefix}/results' --exclude run.lock --only-show-errors
-  aws s3 sync data/global_ids 's3://${ArtifactBucket}/${RunPrefix}/uuid128' --exclude global_uuid128.sorted.bin --exclude audit.json --only-show-errors
+  aws s3 sync data/global_ids 's3://${ArtifactBucket}/${RunPrefix}/uuid128' --exclude '*' --include '*.uuid128' --only-show-errors
   aws s3 cp completion.json 's3://${ArtifactBucket}/${RunPrefix}/completion.json' --only-show-errors
   aws s3 cp /var/log/wildfire-bootstrap.log 's3://${ArtifactBucket}/${RunPrefix}/bootstrap.log' --only-show-errors
   /sbin/shutdown -h now
@@ -35,5 +35,5 @@ aws s3 sync 's3://${ArtifactBucket}/${RunPrefix}/results/partitions' results/glo
 aws s3 sync 's3://${ArtifactBucket}/${RunPrefix}/uuid128' data/global_ids --only-show-errors
 .venv/bin/python -m pytest -q tests/test_global.py tests/test_global_ids.py --junitxml=results/global/cloud_tests.xml
 timeout --signal=TERM --kill-after=120s 22h .venv/bin/python -u scripts/run_global.py \
-  --workers 4 --id-audit-directory data/global_ids \
+  --workers 2 --id-audit-directory data/global_ids \
   --checkpoint-s3-prefix 's3://${ArtifactBucket}/${RunPrefix}'

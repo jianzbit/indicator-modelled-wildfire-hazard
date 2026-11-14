@@ -35,9 +35,9 @@ Country assignment uses the unique valid territorial country covering the point.
 
 `scripts/global_preflight.py` pins the listing, inspects all source footers and extracts country features with per-file caches. `scripts/run_global.py` checks source size/ETag and GeoParquet CRS/edges, checks IDs within each shard, generates points in batches, accumulates native-cell and country totals and commits atomic row-group checkpoints. An output lock prevents competing master runs. Inputs, source code and actual numerical/geospatial runtime versions are included in the run identity; changed identities cannot silently reuse checkpoints.
 
-The AWS configuration uses four independent shard tasks in one worker process. Read-only hazard and prepared country geometries are shared. Every completed shard has its source row count, exclusions, retained totals and class/country totals reconciled. On sampled groups, Pillow/scalar TIFF reading independently checks raw values/classes, and direct country-polygon queries check the acceleration cache. Both checks share source inputs and are computational checks, not physical validation.
+The AWS configuration uses two independent shard tasks in one worker process. Read-only hazard and prepared country geometries are shared. Every completed shard has its source row count, exclusions, retained totals and class/country totals reconciled. On sampled groups, Pillow/scalar TIFF reading independently checks raw values/classes, and direct country-polygon queries check the acceleration cache. Both checks share source inputs and are computational checks, not physical validation.
 
-The cloud run additionally captures every canonical UUID's **full 128 bits**. Approximately 37.76 GiB of captured IDs and another 37.76 GiB for an in-place exact sort fit the selected 150 GiB volume. Full-width adjacent equality after sorting verifies distinct IDs across all shards without relying on a truncated hash or probabilistic cardinality estimate. A duplicate is a blocking data issue requiring correction; it is not silently discarded. The final cloud map is withheld until all source rows are accounted for and this exact audit passes.
+The cloud run additionally captures every canonical UUID's **full 128 bits**. Approximately 37.76 GiB of captured IDs and another 37.76 GiB for radix buckets fit the selected 150 GiB volume. Actual UUID bytes determine the buckets, and full-width sorting/adjacent equality within each bucket verifies distinct IDs across all shards. Leaf sorts are capped at 256 MiB; skewed buckets split recursively. Different byte prefixes cannot contain the same ID, so this remains an exact audit without a truncated hash or probabilistic estimate. A duplicate is a blocking data issue requiring correction; it is not silently discarded. The final cloud map is withheld until all source rows are accounted for and this exact audit passes. Sorting scratch is excluded from S3 synchronization.
 
 Counts and UUID captures for completed shards are copied to the owner's private S3 prefix. An interrupted run retains completed work. Resume requires the same source/code/runtime identity and captured UUID parts. Partial summaries are explicitly labelled partial and must not be treated as representative global estimates. Automatic cloud retries cover transient object reads, not new instances or unbounded paid reruns.
 
@@ -45,29 +45,29 @@ Counts and UUID captures for completed shards are copied to the owner's private 
 
 | Check | Actual scope and result |
 |---|---|
-| Automated checks | 47 passing, including original pilot regressions, global grid/seam behavior, unknown accounting, overlap assignment, interrupted-checkpoint continuation, duplicate rejection and AWS plan/budget gates |
+| Automated checks | 48 passing, including original pilot regressions, global grid/seam behavior, unknown accounting, overlap assignment, interrupted-checkpoint continuation, duplicate rejection, skewed-prefix radix recursion and AWS plan/budget gates |
 | Real Singapore regression | Streamed retained regional geometries reproduce all 235,731 reviewed point IDs and classes |
 | Full country catalogue against Singapore | All 235,731 baseline points assign uniquely to SG under the global country rule; no overlap or unassigned point in this cohort |
 | Real source shard | All 5,002,132 rows of first source shard processed, no geometry exclusions; 128 raw-value/class replay samples and 128 direct-country-cache samples agree; peak worker RSS about 1 GiB |
 | Exact UUID benchmark | All 5,002,132 first-shard IDs captured and exactly sorted; 5,002,132 distinct IDs, zero duplicates; this is not yet the full cross-shard audit |
 | Map/export diagnostic | Explicitly partial first-shard PNG visually inspected; reconciled CSV/GeoTIFF exports created; final map rejects partial input |
 | AWS dependency availability | All pinned dependencies resolved/downloaded as Linux x86_64 Python 3.12 wheels; Linux execution itself is still pending |
-| AWS account/quota | Account identity and default Oregon networking checked; 16-vCPU quota accommodates one 8-vCPU instance; EC2 DryRunOperation confirms launch authorization without creating an instance |
+| AWS account/quota | Account identity and default Oregon networking checked; 16-vCPU quota accommodates the selected 2-vCPU instance; live API confirms the instance and official Ubuntu image are free-tier eligible |
 
 Receipts are in `review/global_tests.xml`, `review/global_shard_benchmark.json`, `review/global_id_benchmark.json` and `review/global_country_validation.json`. The shard benchmark used a country subset to measure the streaming kernel and does not produce national/global estimates. The separately saved full-country check covers Singapore. Source/model accuracy and global representativeness are not independently validated by these checks.
 
 ## Concrete AWS proposal — prepared, not launched
 
-The reviewed proposal is in `review/aws_plan.json`. A CloudFormation change set is prepared for inspection without provisioning its six resources. Paid execution requires the explicit budget supplied to `scripts/deploy_aws.py` together with the exact reviewed plan SHA-256.
+The reviewed proposal is in `review/aws_plan.json`. A CloudFormation change set is prepared for inspection without provisioning its six resources. The user explicitly chose **to keep the Free plan and adjust to a compatible small instance**. The earlier 64 GiB proposal is superseded and unexecuted. The revised attempt uses an indicated US$5 credit budget and the existing Free plan. Deployment checks both the active Free plan and instance eligibility again and never upgrades the account.
 
 | Item | Configuration |
 |---|---|
 | Region | `us-west-2`, colocated with the public Overture source bucket |
-| Compute | One on-demand `r7i.2xlarge`: 8 vCPU, 64 GiB; four shard tasks |
+| Compute | One free-plan-eligible `m7i-flex.large`: 2 vCPU, 8 GiB; two shard tasks |
 | Storage | 150 GiB encrypted gp3 root volume, deleted on instance termination |
-| Current quoted rates | Compute US$0.5292/hour; gp3 US$0.08/GiB-month; public IPv4 US$0.005/hour |
-| 24-hour estimate | Approximately **US$13.22** for compute, gp3 and IPv4, excluding tax and S3 storage/requests |
-| Proposed budget | **US$20** for this bounded attempt; no paid resource has been launched |
+| Current quoted rates | Compute US$0.09576/hour; gp3 US$0.08/GiB-month; public IPv4 US$0.005/hour |
+| 24-hour estimate | Approximately **US$2.81 credit** for compute, gp3 and IPv4, plus small S3 storage/request usage |
+| Attempt budget | **US$5 credit**, keeping the current Free plan; no account upgrade is authorized |
 | Runtime controls | 22-hour worker timeout, OS shutdown timer, external one-time EC2 termination schedule at the recorded deadline; success/failure also initiates termination |
 | Access | No inbound security-group rules or SSH key; IMDSv2; instance role reads/writes only this private artifact prefix, plus AWS's managed SSM agent permissions |
 | Private storage | S3 public access blocked, AES256 encryption, UUID captures expire after seven days; code/results remain owner private |

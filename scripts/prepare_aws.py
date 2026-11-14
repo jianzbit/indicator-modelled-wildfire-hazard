@@ -58,7 +58,7 @@ def template():
                 "SecurityGroupIngress": [], "SecurityGroupEgress": [
                     {"IpProtocol": "tcp", "FromPort": port, "ToPort": port, "CidrIp": "0.0.0.0/0"} for port in (80, 443)]}},
             "ComputeInstance": {"Type": "AWS::EC2::Instance", "Properties": {
-                "ImageId": ref("ImageId"), "InstanceType": "r7i.2xlarge",
+                "ImageId": ref("ImageId"), "InstanceType": "m7i-flex.large",
                 "IamInstanceProfile": ref("WorkerProfile"), "InstanceInitiatedShutdownBehavior": "terminate",
                 "MetadataOptions": {"HttpTokens": "required", "HttpEndpoint": "enabled", "HttpPutResponseHopLimit": 1},
                 "NetworkInterfaces": [{"DeviceIndex": "0", "AssociatePublicIpAddress": True, "SubnetId": ref("SubnetId"), "GroupSet": [ref("WorkerSecurityGroup")]}],
@@ -93,11 +93,17 @@ def main():
     if sha256(countries_path.with_name("country_territories.parquet")) != countries["sha256"]:
         raise ValueError("Country input does not match its capture receipt.")
     account = aws("sts", "get-caller-identity")["Account"]
+    account_plan = aws("freetier", "get-account-plan-state", "--region", "us-east-1")
+    if account_plan["accountPlanType"] != "FREE" or account_plan["accountPlanStatus"] != "ACTIVE":
+        raise ValueError("This proposal requires the user's unchanged active free plan.")
+    instance = aws("ec2", "describe-instance-types", "--region", "us-west-2", "--instance-types", "m7i-flex.large")["InstanceTypes"][0]
+    if not instance.get("FreeTierEligible"):
+        raise ValueError("Selected instance is not free-plan eligible.")
     image = aws("ssm", "get-parameter", "--region", "us-west-2", "--name", "/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id")["Parameter"]["Value"]
     image_info = aws("ec2", "describe-images", "--region", "us-west-2", "--image-ids", image)["Images"][0]
     if image_info["OwnerId"] != "099720109477" or image_info["Architecture"] != "x86_64" or image_info["RootDeviceName"] != "/dev/sda1":
         raise ValueError("Unexpected official Ubuntu image identity/root device.")
-    compute = price("AmazonEC2", {"instanceType": "r7i.2xlarge", "location": "US West (Oregon)", "operatingSystem": "Linux", "tenancy": "Shared", "preInstalledSw": "NA", "capacitystatus": "Used"}, "Hrs")
+    compute = price("AmazonEC2", {"instanceType": "m7i-flex.large", "location": "US West (Oregon)", "operatingSystem": "Linux", "tenancy": "Shared", "preInstalledSw": "NA", "capacitystatus": "Used"}, "Hrs")
     ebs = price("AmazonEC2", {"volumeApiName": "gp3", "location": "US West (Oregon)", "productFamily": "Storage"}, "GB-Mo")
     paths = [*ROOT.glob("scripts/*.py"), ROOT / "scripts/aws_user_data.sh", *ROOT.glob("tests/*.py"),
         ROOT / "requirements-pilot.lock.txt", ROOT / "requirements-map.lock.txt", ROOT / "config/sources.json", ROOT / "config/input_lock.json",
@@ -110,11 +116,12 @@ def main():
     template_path = args.directory / "cloudformation.json"
     write_json(template_path, template())
     plan = {"status": "prepared_not_launched", "account_id": account, "region": "us-west-2",
-        "instance_type": "r7i.2xlarge", "vcpus": 8, "memory_gib": 64, "workers": 4,
+        "account_plan_required": "FREE", "free_tier_instance_eligible": True,
+        "instance_type": "m7i-flex.large", "vcpus": 2, "memory_gib": 8, "workers": 2,
         "ebs_gib": 150, "max_instance_hours": 24, "worker_command_timeout_hours": 22,
         "compute_price": compute, "ebs_price": ebs, "public_ipv4_usd_per_hour": 0.005,
         "max_24h_compute_ebs_ipv4_estimate_usd": 24 * compute["usd"] + 150 * ebs["usd"] * 24 / 730 + 24 * 0.005,
-        "requested_budget_usd": 20, "cost_limits": "24-hour external termination schedule plus OS timer; estimate excludes tax, S3 storage/requests and does not constitute an AWS invoice-level hard cap.",
+        "requested_budget_usd": 5, "cost_limits": "Use existing free-plan credits only; never upgrade the account. 24-hour external termination plus OS timer; excludes S3 storage/requests and is not an invoice-level hard cap.",
         "source_release": manifest["release"], "source_rows": manifest["rows"], "source_shards": manifest["file_count"],
         "manifest_sha256": sha256(manifest_path), "country_snapshot_sha256": countries["sha256"],
         "image_id": image, "image_name": image_info["Name"], "vpc_id": "vpc-0ec36e444e17b33eb", "subnet_id": "subnet-0ba61e0246b49f03a",
