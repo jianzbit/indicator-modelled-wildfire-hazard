@@ -56,9 +56,9 @@ Counts and UUID captures for completed shards are copied to the owner's private 
 
 Receipts are in `review/global_tests.xml`, `review/global_shard_benchmark.json`, `review/global_id_benchmark.json` and `review/global_country_validation.json`. The shard benchmark used a country subset to measure the streaming kernel and does not produce national/global estimates. The separately saved full-country check covers Singapore. Source/model accuracy and global representativeness are not independently validated by these checks.
 
-## Concrete AWS proposal — prepared, not launched
+## Concrete AWS configuration — active credit-only run
 
-The reviewed proposal is in `review/aws_plan.json`. A CloudFormation change set is prepared for inspection without provisioning its six resources. The user explicitly chose **to keep the Free plan and adjust to a compatible small instance**. The earlier 64 GiB proposal is superseded and unexecuted. The revised attempt uses an indicated US$5 credit budget and the existing Free plan. Deployment checks both the active Free plan and instance eligibility again and never upgrades the account.
+The reviewed plan snapshot is in `review/aws_plan.json`; actual execution is separately recorded in `review/aws_launch_receipt.json`. The corrected run is active: real Linux checks passed 10 tests with one source-dependent regression skipped, code hashes match the private source, and completed shard/checkpoint objects are reaching private S3. The global result and exact cross-shard audit are still incomplete. The user explicitly chose **to keep the Free plan and adjust to a compatible small instance**. The earlier 64 GiB proposal is superseded and unexecuted. The revised attempt uses a US$5 credit budget and the existing Free plan. Deployment checks both the active Free plan and instance eligibility again and never upgrades the account.
 
 | Item | Configuration |
 |---|---|
