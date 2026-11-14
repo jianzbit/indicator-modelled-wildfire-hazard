@@ -1,0 +1,27 @@
+{
+  "prospective_indicator_id": "pi-2eb74b3f5bfa05e42edab927a554b483580e30e885815d322fb6d07e93096bd5",
+  "name": "Buildings in modelled fire weather hazard zones",
+  "status": "needs_review",
+  "forge_registry_url": "https://forge.building-insights.org/indicators?indicator_category=prospective",
+  "github_issue_url": "https://github.com/Building-Insights-Together/indicator-6.1.1-wildfire-risk/issues/11",
+  "github_issue_body_verified": true,
+  "work_session_id": "547f0284-4345-48f4-a985-7f4e8eec4230",
+  "work_session_status": "completed",
+  "source_evidence_id": "e0c0f10b-cfc3-49ca-b030-7612c3d09ad8",
+  "artifact_ids": [
+    "2601e88e-6b81-4f14-a501-790bbc8da08e",
+    "8d856340-df8c-4ff7-88d3-f9d8b63e72dd"
+  ],
+  "finding_id": "ce12db2e-9627-4b38-a2e1-3ceb4da71503",
+  "source_artifact_fingerprints": {
+    "docs/INDICATOR_CARD.md": "5ce700701472593821e62065610082d7f1d226380115efff2a7298113bb9bb13",
+    "review/source_audit.json": "8aa63f5ca7a9aede8ca6c493b557f619b1de83cb6b53e9ba29cbe516e72d5a35",
+    "config/sources.json": "993b044eeddfcaad2a2adac4e4762a33351021e23b7262d833dbf4e7c83b3aa5"
+  },
+  "source_audit_replay": "byte_identical",
+  "building_overlay_executed": false,
+  "building_counts": null,
+  "commits_created": 0,
+  "repository_provisioned": false,
+  "scientific_validation": "not_established"
+}

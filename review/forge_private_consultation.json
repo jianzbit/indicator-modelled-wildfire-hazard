@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-14",
+  "personal_repository": "jianzbit/indicator-modelled-wildfire-hazard",
+  "session_id": "8e28efc0-fa5d-4450-8ebd-44c847b9fef6",
+  "consultation_attempt_tree": "b63fe86f7f92bc81a1a16a51315a014f22e79b30",
+  "base": "0000000000000000000000000000000000000000",
+  "result": "Repository is not in Forge's tracked repository registry",
+  "accepted_review": false,
+  "challenge_issued": false,
+  "note": "The recorded attempt tree precedes final documentation and CSV line-ending corrections. No accepted tree is claimed. This is personal, untracked staging; BIT integration requires later review and a new formal consultation on its actual tracked-repository tree and base."
+}

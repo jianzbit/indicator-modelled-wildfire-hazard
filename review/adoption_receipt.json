@@ -1,0 +1,27 @@
+{
+  "adoption": {
+    "id": "pi-2eb74b3f5bfa05e42edab927a554b483580e30e885815d322fb6d07e93096bd5",
+    "status": "accepted",
+    "version": 3,
+    "adoption": {
+      "indicatorId": "p-2eb74b3f5bfa05e42eda",
+      "repository": {
+        "indicator_id": "p-2eb74b3f5bfa05e42eda",
+        "full_name": "Building-Insights-Together/indicator-p-2eb74b3f5bfa05e42eda-buildings-in-modelled-fire-weather-hazard-zones",
+        "url": "https://github.com/Building-Insights-Together/indicator-p-2eb74b3f5bfa05e42eda-buildings-in-modelled-fire-weather-hazard-zones"
+      },
+      "status": "accepted",
+      "attempts": 1,
+      "lastError": null,
+      "bootstrapStatus": "consultation_required"
+    },
+    "kind": "prospective_indicator_approval",
+    "actor": "jian.zheng@building-insights.org"
+  },
+  "session_id": "8e28efc0-fa5d-4450-8ebd-44c847b9fef6",
+  "project_id": "indicator:p-2eb74b3f5bfa05e42eda",
+  "requested_pilot": "Singapore",
+  "github_issue": "https://github.com/Building-Insights-Together/indicator-p-2eb74b3f5bfa05e42eda-buildings-in-modelled-fire-weather-hazard-zones/issues/1",
+  "repository_content_write_status": "blocked_http_403_resource_not_accessible_by_integration",
+  "bootstrap_commit_status": "not_created"
+}

@@ -1,0 +1,297 @@
+{
+  "checked_on": "2026-11-14",
+  "status": "source_audit_only",
+  "buildings_processed": 0,
+  "building_counts": null,
+  "layers": [
+    {
+      "return_period_years": 2,
+      "threshold_strictly_greater_than": 30,
+      "path": "data/source/csiro_wf_max_fwi_rp2.tif",
+      "url": "https://datacatalogfiles.worldbank.org/ddh-published/0066912/DR0095654/csiro_wf_max_fwi_rp2.tif",
+      "sha256": "82c3930b15cb4b313fe96abb19e44f620c271628dbd242102950e12fcab089a7",
+      "bytes": 241376,
+      "shape_rows_columns": [
+        267,
+        720
+      ],
+      "dtype": "float32",
+      "pixel_scale": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "model_tiepoint": [
+        0.0,
+        0.0,
+        0.0,
+        -180.3125,
+        75.25,
+        0.0
+      ],
+      "geokeys": [
+        1,
+        1,
+        0,
+        9,
+        1024,
+        0,
+        1,
+        2,
+        1025,
+        0,
+        1,
+        1,
+        2048,
+        0,
+        1,
+        4326,
+        2049,
+        34737,
+        82,
+        0,
+        2050,
+        0,
+        1,
+        6326,
+        2054,
+        0,
+        1,
+        9102,
+        2057,
+        34736,
+        1,
+        0,
+        2059,
+        34736,
+        1,
+        1,
+        2061,
+        34736,
+        1,
+        2
+      ],
+      "declared_nodata": -3.4028230607370965e+38,
+      "declared_nodata_cells": 0,
+      "nonfinite_cells": 0,
+      "negative_cells": 0,
+      "zero_cells": 138546,
+      "positive_cells": 53694,
+      "min": 0.0,
+      "max": 300.0
+    },
+    {
+      "return_period_years": 10,
+      "threshold_strictly_greater_than": 20,
+      "path": "data/source/csiro_wf_max_fwi_rp10.tif",
+      "url": "https://datacatalogfiles.worldbank.org/ddh-published/0066912/DR0095655/csiro_wf_max_fwi_rp10.tif",
+      "sha256": "79fc7a15f30b19ecaf5b20082fef1d5af9c3690b5e776bf9e81383955864bbab",
+      "bytes": 240294,
+      "shape_rows_columns": [
+        267,
+        720
+      ],
+      "dtype": "float32",
+      "pixel_scale": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "model_tiepoint": [
+        0.0,
+        0.0,
+        0.0,
+        -180.3125,
+        75.25,
+        0.0
+      ],
+      "geokeys": [
+        1,
+        1,
+        0,
+        9,
+        1024,
+        0,
+        1,
+        2,
+        1025,
+        0,
+        1,
+        1,
+        2048,
+        0,
+        1,
+        4326,
+        2049,
+        34737,
+        82,
+        0,
+        2050,
+        0,
+        1,
+        6326,
+        2054,
+        0,
+        1,
+        9102,
+        2057,
+        34736,
+        1,
+        0,
+        2059,
+        34736,
+        1,
+        1,
+        2061,
+        34736,
+        1,
+        2
+      ],
+      "declared_nodata": -3.4028230607370965e+38,
+      "declared_nodata_cells": 0,
+      "nonfinite_cells": 0,
+      "negative_cells": 0,
+      "zero_cells": 138547,
+      "positive_cells": 53693,
+      "min": 0.0,
+      "max": 300.0
+    },
+    {
+      "return_period_years": 30,
+      "threshold_strictly_greater_than": 15,
+      "path": "data/source/csiro_wf_max_fwi_rp30.tif",
+      "url": "https://datacatalogfiles.worldbank.org/ddh-published/0066912/DR0095656/csiro_wf_max_fwi_rp30.tif",
+      "sha256": "a61a1620c6106c10abe0cdf36156068deed48c978714536c079bc1c671b0e591",
+      "bytes": 240181,
+      "shape_rows_columns": [
+        267,
+        720
+      ],
+      "dtype": "float32",
+      "pixel_scale": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "model_tiepoint": [
+        0.0,
+        0.0,
+        0.0,
+        -180.3125,
+        75.25,
+        0.0
+      ],
+      "geokeys": [
+        1,
+        1,
+        0,
+        9,
+        1024,
+        0,
+        1,
+        2,
+        1025,
+        0,
+        1,
+        1,
+        2048,
+        0,
+        1,
+        4326,
+        2049,
+        34737,
+        82,
+        0,
+        2050,
+        0,
+        1,
+        6326,
+        2054,
+        0,
+        1,
+        9102,
+        2057,
+        34736,
+        1,
+        0,
+        2059,
+        34736,
+        1,
+        1,
+        2061,
+        34736,
+        1,
+        2
+      ],
+      "declared_nodata": -3.4028230607370965e+38,
+      "declared_nodata_cells": 0,
+      "nonfinite_cells": 0,
+      "negative_cells": 0,
+      "zero_cells": 138548,
+      "positive_cells": 53692,
+      "min": 0.0,
+      "max": 300.0
+    }
+  ],
+  "grid": {
+    "crs": "EPSG:4326",
+    "pixel_is_area": true,
+    "bounds": [
+      -180.3125,
+      -58.25,
+      179.6875,
+      75.25
+    ],
+    "delivered_spacing_degrees": [
+      0.5,
+      0.5
+    ],
+    "upstream_spacing_reported_degrees_lat_lon": [
+      0.5,
+      0.66
+    ],
+    "resampling_method": "not_verified"
+  },
+  "joint_checks": {
+    "all_positive_cells": 53692,
+    "mixed_zero_positive_support_cells": 2,
+    "positive_support_return_level_inversions": 68,
+    "inversions_larger_than_one_fwi_unit": 50,
+    "maximum_inversion_fwi_units": 27.09158706665039,
+    "threshold_equalities": {
+      "2": 0,
+      "10": 0,
+      "30": 0
+    }
+  },
+  "raster_cell_counts_not_building_counts": {
+    "high": 28310,
+    "medium": 10216,
+    "low": 7365,
+    "very_low": 7733,
+    "unknown_under_proposed_strict_policy": 138616
+  },
+  "proposed_policy": "Require all three positive finite values and nondecreasing return levels for the joint classification. Zero-support ambiguity and inversions remain unknown, with separate diagnostics; this is not a publisher-validated mask.",
+  "other_sources": [
+    {
+      "path": "data/source/THhazardclass_Wildfire_CSIRO.pdf",
+      "sha256": "102f1079bb7aff6666ffd6bea36d9ebf7258bcd09c092cfe6cd19032fef2fccd"
+    },
+    {
+      "path": "data/source/overture-stac-catalog.json",
+      "sha256": "1b633d2ced749b39e90db0ceed74e920806ee8f18103e7d62de27746ed63df25",
+      "available_releases": [
+        "2026-09-23.0",
+        "2026-09-23.1",
+        "2026-10-21.0"
+      ],
+      "latest": "2026-10-21.0"
+    }
+  ],
+  "limitations": [
+    "No building overlay executed.",
+    "Raster byte checks and class counts do not validate physical wildfire risk.",
+    "Water/arid masking and valid zero FWI cannot be separated from these bytes alone.",
+    "No independent source geolocation or modern fire-climate validation established."
+  ]
+}

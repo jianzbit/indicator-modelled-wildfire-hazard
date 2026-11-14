@@ -1,0 +1,33 @@
+{
+  "checked_on": "2026-11-14",
+  "world_bank_catalog": "https://datacatalog.worldbank.org/search/dataset/0066912/global-wildfire-hazard",
+  "technical_note": {
+    "url": "https://datacatalogfiles.worldbank.org/ddh-published/0066912/DR0095597/THhazardclass_Wildfire_CSIRO.pdf",
+    "path": "data/source/THhazardclass_Wildfire_CSIRO.pdf",
+    "report_date": "2017-06-23",
+    "baseline": "1981-01-01/2016-12-31",
+    "relevant_pdf_pages": [9, 10, 17]
+  },
+  "rasters": [
+    {"return_period_years": 2, "threshold_strictly_greater_than": 30, "path": "data/source/csiro_wf_max_fwi_rp2.tif", "url": "https://datacatalogfiles.worldbank.org/ddh-published/0066912/DR0095654/csiro_wf_max_fwi_rp2.tif"},
+    {"return_period_years": 10, "threshold_strictly_greater_than": 20, "path": "data/source/csiro_wf_max_fwi_rp10.tif", "url": "https://datacatalogfiles.worldbank.org/ddh-published/0066912/DR0095655/csiro_wf_max_fwi_rp10.tif"},
+    {"return_period_years": 30, "threshold_strictly_greater_than": 15, "path": "data/source/csiro_wf_max_fwi_rp30.tif", "url": "https://datacatalogfiles.worldbank.org/ddh-published/0066912/DR0095656/csiro_wf_max_fwi_rp30.tif"}
+  ],
+  "overture": {
+    "release": "2026-10-21.0",
+    "schema_version": "v2.0.0",
+    "stac_url": "https://stac.overturemaps.org/catalog.json",
+    "stac_snapshot": "data/source/overture-stac-catalog.json",
+    "release_calendar": "https://docs.overturemaps.org/release-calendar/",
+    "building_guide": "https://docs.overturemaps.org/guides/buildings/",
+    "release_notes": "https://docs.overturemaps.org/blog/2026/10/21/release-notes/",
+    "data_uri": "s3://overturemaps-us-west-2/release/2026-10-21.0/theme=buildings/type=building/*",
+    "download_status": "singapore_region_downloaded_raw_extract_retained_locally",
+    "point_rule_proposed": "One point on surface per distinct building GERS ID; exclude building_part features."
+  },
+  "licensing": {
+    "world_bank_dataset_catalog_license": "CC BY 4.0",
+    "technical_note": "Contains a separate CSIRO copyright notice; retain for source inspection rather than republishing its full text.",
+    "overture": "Retain source-by-feature provenance and comply with applicable Overture and upstream source licenses; this proposal grants no new redistribution rights."
+  }
+}

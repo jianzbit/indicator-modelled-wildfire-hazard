@@ -1,0 +1,10 @@
+tmp/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/source/*.parquet
+data/source/*.state
+data/source/*.pdf
+results/*.parquet
+!results/singapore_points.parquet

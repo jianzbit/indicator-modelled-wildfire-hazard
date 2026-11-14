@@ -1,0 +1,211 @@
+{
+  "indicator_id": "p-2eb74b3f5bfa05e42eda",
+  "country": "Singapore",
+  "iso3": "SGP",
+  "status": "exploratory_source_defined_pilot",
+  "release": "2026-10-21.0",
+  "hazard_baseline": "1981-2016",
+  "point_rule": "Shapely point_on_surface in source EPSG:4326; one distinct building ID",
+  "boundary": {
+    "type": "Overture country is_territorial=true",
+    "feature_id": "7fe0dbea-cde2-4b8c-b8cb-9ad7ab910fa2",
+    "division_id": "a07c1a9f-48a2-4331-a662-29074182da31",
+    "bounds": [
+      103.5655797,
+      1.1303611,
+      104.5712337,
+      1.5143183
+    ],
+    "land_feature_id": "f29ee54e-0684-466c-ac6b-38549837eeaa"
+  },
+  "query_rows": 1301465,
+  "query_unique_ids": 1301465,
+  "query_exclusion_ledger": {
+    "outside_singapore_territory": 1065734
+  },
+  "summary": {
+    "mapped_buildings": 235731,
+    "classified_buildings": 235731,
+    "unknown_buildings": 0,
+    "class_counts": {
+      "high": 0,
+      "medium": 230885,
+      "low": 4846,
+      "very_low": 0,
+      "unknown": 0
+    },
+    "class_percent_of_classified": {
+      "high": 0.0,
+      "medium": 97.94426698228065,
+      "low": 2.0557330177193496,
+      "very_low": 0.0
+    },
+    "classification_coverage_percent": 100.0,
+    "high_or_medium_count": 230885,
+    "high_or_medium_percent_of_classified": 97.94426698228065,
+    "high_classification_bounds_percent": [
+      0.0,
+      0.0
+    ]
+  },
+  "unknown_reasons": {},
+  "boundary_sensitivity": {
+    "baseline_points_in_land_boundary": 229042,
+    "baseline_points_outside_land_boundary": 6689,
+    "centroid_outside_territory": 0,
+    "land_boundary_summary": {
+      "mapped_buildings": 229042,
+      "classified_buildings": 229042,
+      "unknown_buildings": 0,
+      "class_counts": {
+        "high": 0,
+        "medium": 225458,
+        "low": 3584,
+        "very_low": 0,
+        "unknown": 0
+      },
+      "class_percent_of_classified": {
+        "high": 0.0,
+        "medium": 98.43522148776206,
+        "low": 1.56477851223793,
+        "very_low": 0.0
+      },
+      "classification_coverage_percent": 100.0,
+      "high_or_medium_count": 225458,
+      "high_or_medium_percent_of_classified": 98.43522148776206,
+      "high_classification_bounds_percent": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "centroid_sensitivity_same_baseline_inventory": {
+    "class_changes": 0,
+    "summary": {
+      "mapped_buildings": 235731,
+      "classified_buildings": 235731,
+      "unknown_buildings": 0,
+      "class_counts": {
+        "high": 0,
+        "medium": 230885,
+        "low": 4846,
+        "very_low": 0,
+        "unknown": 0
+      },
+      "class_percent_of_classified": {
+        "high": 0.0,
+        "medium": 97.94426698228065,
+        "low": 2.0557330177193496,
+        "very_low": 0.0
+      },
+      "classification_coverage_percent": 100.0,
+      "high_or_medium_count": 230885,
+      "high_or_medium_percent_of_classified": 97.94426698228065,
+      "high_classification_bounds_percent": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "independent_computational_replay": {
+    "points_replayed": 235731,
+    "raw_value_disagreements": 0,
+    "class_disagreements": 0,
+    "scope": "Pillow/scalar indexing versus Rasterio/vector indexing; shares source tags and generated points; computational agreement only"
+  },
+  "hazard_cells": [
+    {
+      "row": 147,
+      "column": 567,
+      "fwi_rp2": 12.777913093566895,
+      "fwi_rp10": 21.0748348236084,
+      "fwi_rp30": 26.36792755126953,
+      "class": "medium",
+      "mapped_buildings": 22448
+    },
+    {
+      "row": 147,
+      "column": 568,
+      "fwi_rp2": 12.777913093566895,
+      "fwi_rp10": 21.0748348236084,
+      "fwi_rp30": 26.36792755126953,
+      "class": "medium",
+      "mapped_buildings": 208437
+    },
+    {
+      "row": 147,
+      "column": 569,
+      "fwi_rp2": 12.137127876281738,
+      "fwi_rp10": 18.99211311340332,
+      "fwi_rp30": 22.999807357788086,
+      "class": "low",
+      "mapped_buildings": 3
+    },
+    {
+      "row": 148,
+      "column": 567,
+      "fwi_rp2": 11.913963317871094,
+      "fwi_rp10": 19.61607551574707,
+      "fwi_rp30": 24.861732482910156,
+      "class": "low",
+      "mapped_buildings": 1922
+    },
+    {
+      "row": 148,
+      "column": 568,
+      "fwi_rp2": 11.913963317871094,
+      "fwi_rp10": 19.61607551574707,
+      "fwi_rp30": 24.861732482910156,
+      "class": "low",
+      "mapped_buildings": 2921
+    }
+  ],
+  "source_datasets_buildings_with_each_dataset": {
+    "OpenStreetMap": 126039,
+    "Google Open Buildings": 81817,
+    "Microsoft ML Buildings": 27875
+  },
+  "source_licenses_buildings_with_each_license": {
+    "ODbL-1.0": 153914
+  },
+  "inputs": [
+    {
+      "path": "data/source/singapore-region-buildings.parquet",
+      "bytes": 191023826,
+      "sha256": "022b558cb532348fd48bb644e2d699eb02998bb3f0928e23f09b266e838cf5e6"
+    },
+    {
+      "path": "data/source/singapore-region-division-areas.parquet",
+      "bytes": 7767093,
+      "sha256": "ff7029cd2728e842ce73e172e0ed13d30c310d68314ae68bb22348a74cc803e4"
+    },
+    {
+      "path": "data/source/csiro_wf_max_fwi_rp2.tif",
+      "bytes": 241376,
+      "sha256": "82c3930b15cb4b313fe96abb19e44f620c271628dbd242102950e12fcab089a7"
+    },
+    {
+      "path": "data/source/csiro_wf_max_fwi_rp10.tif",
+      "bytes": 240294,
+      "sha256": "79fc7a15f30b19ecaf5b20082fef1d5af9c3690b5e776bf9e81383955864bbab"
+    },
+    {
+      "path": "data/source/csiro_wf_max_fwi_rp30.tif",
+      "bytes": 240181,
+      "sha256": "a61a1620c6106c10abe0cdf36156068deed48c978714536c079bc1c671b0e591"
+    }
+  ],
+  "point_output": {
+    "path": "results/singapore_points.parquet",
+    "bytes": 10876702,
+    "sha256": "c3bda05a7670d2acf1d771c33e8544ef104e7a9f3c7cccf368ff6ff81c3af10a"
+  },
+  "limitations": [
+    "Mapped inventory, not a census or a count of all actual Singapore buildings.",
+    "Historical coarse fire-weather baseline; excludes fuel, ignition, vulnerability and current climate change.",
+    "Qualification is a provisional strictly positive/monotonic support policy; unknown is not very low.",
+    "Country boundary and land mask are reporting choices, not independently validated Singapore cadastral data.",
+    "Two software sampling paths share source tags and generated points; agreement is not physical accuracy validation.",
+    "No global representativeness, publication-ready national series or actual damage probability established."
+  ]
+}
