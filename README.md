@@ -6,6 +6,10 @@ The first pilot covers Singapore using Overture Buildings `2026-10-21.0` and Wor
 
 Read the [Indicator Card](docs/INDICATOR_CARD.md), [Singapore pilot report](docs/SINGAPORE_PILOT.md) and [machine-readable result](results/singapore_summary.json).
 
+![Audited Singapore building points and the native delivered fire-weather grid](results/singapore_fire_weather_map.png)
+
+The map uses all 235,731 audited points, the actual delivered hazard cells and sourced Overture coastlines/territory. The main view contains 235,728 points; the context map also shows the three eastern points. Orange denotes medium and blue low. [SVG map](results/singapore_fire_weather_map.svg) and [map provenance](results/singapore_map_provenance.json) are available. It maps a historical coarse fire-weather proxy, not property-level fire or damage probability.
+
 The [code and pilot review](docs/CODE_REVIEW.md) fixes input identity checks and data-driven reporting, and adds output reconciliation, position/footprint checks and threshold-definition scenarios. The primary counts above are unchanged. This is a local computational review against inspected Forge requirements; it is not formal Forge certification or independent physical validation.
 
 ## Reproduce
@@ -20,6 +24,15 @@ bash scripts/review_pilot.sh
 ```
 
 The input manifest retains the three small public World Bank TIFFs. The technical PDF is a separately licensed inspection source and is not part of the code package. The source-only audit additionally expects that retained PDF; its URL is in `config/sources.json`.
+
+To regenerate the map with the same retained inputs:
+
+```sh
+.venv/bin/python -m pip install -r requirements-map.lock.txt
+.venv/bin/python scripts/map_singapore.py
+```
+
+The map command verifies the audited point/output hashes and source lock, and reconciles every plotted class with the native grid. It uses EPSG:32648 and no remote basemap or point downsampling. Maps are derived displays and do not change the primary estimate.
 
 `config/input_lock.json` locks the retained raw extract bytes and acquisition semantics before computation. The download command keeps an existing complete extract instead of overwriting it. A fresh download may change row order, serialization or sources; its bytes must be reviewed as a new input snapshot if the lock does not match. Do not replace the lock simply to bypass a failed comparison. Missing local extracts or public release expiry make exact replay unavailable until the retained original inputs are supplied. Timestamps and machine-local sidecar paths are not dataset identity.
 

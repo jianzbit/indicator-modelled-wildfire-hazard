@@ -5,7 +5,7 @@
     "total": 28,
     "passed": 28,
     "skipped": 0,
-    "junit_sha256": "6bd2502f4e58802d6a387144c424443bfab3ac8de1d277dd581871e484e9aacc",
+    "junit_sha256": "a71c3bb593bab8b4327dfe3255dad4c87d23da195522e913a839091c446bd0fd",
     "scope": "Caller-executed tests; no independent Forge execution claimed."
   },
   "mapped_buildings": 235731,
@@ -18,6 +18,7 @@
   },
   "code_sha256": {
     "scripts/audit_sources.py": "7d3f0e86f75dd107a8ae6e2584f5475bbdf4e4cf8943fc311b128bb544c0e91e",
+    "scripts/map_singapore.py": "d7ef57c0be8b10e928001512c35672d07da786d4c35629acf474be2f8151f947",
     "scripts/run_singapore.py": "d1165ad7e45e94661866a5ac3e493bae13e0df7fad571ecdf079d84b1747cd34",
     "scripts/verify_pilot.py": "3a29c0b00af11543d021da9abb505c04bd796a2cf503b3d6bb253111c0144503",
     "scripts/write_pilot_report.py": "97f1ce22e80772745a205127062b10241c2a7ca6295790e70a777ac9a5e344df",
@@ -27,6 +28,7 @@
     "tests/test_verification.py": "ea18d370ad8f4313524eb4a01ebaafc0c09bc9734922a1aabef0bc2b962da25d",
     "config/input_lock.json": "d9629a6d2be774d7e73181d1ad4212b9284ae92e3e8cc62d7784b1ffd5f52a98",
     "config/sources.json": "5ba493622ffffd753ea1d0c219505112d8d0076c556c4977c0f3e19b7149eeb9",
+    "requirements-map.lock.txt": "855049ca2d46641a546959d52e98799622fd1211e32456d87a6c78d51c4252fd",
     "requirements-pilot.lock.txt": "dfbe7633f44cd5c86ac763798755be41ec8a570b2425a753dcc319fd268929b3",
     "requirements-source-audit.txt": "172e9ac1e2fee27cbad9a1ac0d62b903960e8c86e287f1c8f9851def49c70afd"
   },
