@@ -40,7 +40,7 @@ The point inventory occupies **5 delivered-grid pixels**. Precise point coordina
 
 ## Computational checks
 
-The recorded run passed 28 tests with 0 skipped. See [verification receipt](../review/computational_verification.json). The saved point IDs, class percentages and denominators, unknown reasons, cell totals, source hashes and output fingerprint are reconciled separately.
+The recorded run passed 33 tests with 0 skipped. See [verification receipt](../review/computational_verification.json). The saved point IDs, class percentages and denominators, unknown reasons, cell totals, source hashes and output fingerprint are reconciled separately.
 
 Pillow/scalar indexing and Rasterio/vector indexing replayed 235,731 points. Raw-value disagreements: 0; class disagreements: 0. They share source tags and generated points: this establishes computational agreement, not physical accuracy or independent point generation.
 

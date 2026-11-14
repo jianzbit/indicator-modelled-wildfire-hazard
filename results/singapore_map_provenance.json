@@ -13,11 +13,14 @@
   },
   "point_sha256": "c3bda05a7670d2acf1d771c33e8544ef104e7a9f3c7cccf368ff6ff81c3af10a",
   "boundary_sha256": "ff7029cd2728e842ce73e172e0ed13d30c310d68314ae68bb22348a74cc803e4",
-  "script_sha256": "d7ef57c0be8b10e928001512c35672d07da786d4c35629acf474be2f8151f947",
+  "script_sha256": "10c5d81223537fc4a16c8ca3e796707c499a8b2098c302171889358e1515fb0a",
   "matplotlib": "3.11.2",
   "outputs": {
     "singapore_fire_weather_map.png": "48169537d95a15597aeadee116631d4071defde534ef18699eeced4200cdf0c7",
-    "singapore_fire_weather_map.svg": "8a8dbaff404ef81b9ad3d79fc1e7a98a2fdd908d51327d0bebb21b850964cb2a"
+    "singapore_fire_weather_map.svg": "6b5ebaf2831d70af82ec1d32fd483df9d431fa8faf60754e85b987752ce39351"
   },
-  "source_scope": "Native delivered weather-class grid, sourced land/territory outlines and complete audited point inventory. No new hazard or building estimate."
+  "return_period_years": null,
+  "common_fwi_threshold": null,
+  "comparison": null,
+  "source_scope": "Native delivered FWI grid and complete audited point inventory; common-threshold comparisons are analyst-defined, not official combined hazard classes or fire/damage probabilities."
 }

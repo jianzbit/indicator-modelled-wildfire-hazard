@@ -12,6 +12,22 @@ The map uses all 235,731 audited points, the actual delivered hazard cells and s
 
 The [code and pilot review](docs/CODE_REVIEW.md) fixes input identity checks and data-driven reporting, and adds output reconciliation, position/footprint checks and threshold-definition scenarios. The primary counts above are unchanged. This is a local computational review against inspected Forge requirements; it is not formal Forge certification or independent physical validation.
 
+## Separate return-period maps
+
+[The RP2/RP10/RP30 comparison](docs/RETURN_PERIOD_COMPARISON.md) uses the same **FWI > 20** numerical cutoff, inventory, common valid cohort, map extent and colors. This common cutoff is an analyst comparison setting; it is **not** an official uniform hazard classification. The original source-integrated indicator uses different FWI thresholds for the three return periods.
+
+| Return period | Mapped points above FWI 20 | Share of common qualified points |
+|---|---:|---:|
+| 2 years | 0 | 0.0000% |
+| 10 years | 230,885 | 97.9443% |
+| 30 years | 235,731 | 100.0000% |
+
+Separate maps: [2-year PNG](results/singapore_fwi_rp2_gt20.png), [10-year PNG](results/singapore_fwi_rp10_gt20.png), [30-year PNG](results/singapore_fwi_rp30_gt20.png). The report includes the matching SVG files and alternative common cutoffs 15 and 30. The shared denominator is 235,731; unknown support is zero here. FWI is a dimensionless weather/fire-intensity index, not a probability or a local building-damage estimate. Return period and FWI magnitude are separate dimensions.
+
+```sh
+.venv/bin/python scripts/compare_return_periods.py --map-threshold 20
+```
+
 ## Reproduce
 
 Python 3.12 was used. The raw Overture regional query extracts are retained locally, with hashes in the result manifest, and excluded from Git. The derived per-point result is included in this private repository. Overture public releases have limited retention; the analyst must preserve the pinned extracts for later exact replay.
