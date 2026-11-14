@@ -32,20 +32,20 @@
   "source_shards": 512,
   "manifest_sha256": "8083c31ecc64c0b95f7f04669de52c501e2a50ebafe2e2f494fc3061291cfa97",
   "country_snapshot_sha256": "c5e56fb120135da343762a62f4db7e92953279994f5c59308731ce08db513282",
-  "image_id": "ami-0346507e743a5ffc6",
-  "image_name": "ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261108",
+  "image_id": "ami-0dac6cd09676c9fb1",
+  "image_name": "al2023-ami-2023.12.20261112.0-kernel-6.18-x86_64",
   "vpc_id": "vpc-0ec36e444e17b33eb",
   "subnet_id": "subnet-0ba61e0246b49f03a",
   "artifact_bucket": "jianzbit-wildfire-884776996556-usw2",
-  "run_prefix": "20261114-global-8083c31e-9b2b1533",
+  "run_prefix": "20261114-global-8083c31e-393c6cbd",
   "bundle": {
     "path": "review/aws_runtime/job.tar.gz",
-    "bytes": 82732861,
-    "sha256": "9b2b1533fad714c8217d9847923e4ae381f463c57d12b2d1c9ecb544e58a5df7"
+    "bytes": 82733058,
+    "sha256": "393c6cbd385fc286e9ba6f3c562a90e5aba2cbfed60867f9946ef1b9f4ffe6e0"
   },
   "template": {
     "path": "review/aws_runtime/cloudformation.json",
-    "sha256": "e32e5472e1dcdaad973aee16ba1f8093f662319eaec068470549e2aa3ebc66e2"
+    "sha256": "5debde56b83aa58dde55cc8e3d1251bc2fc29fc234d9100ecb5177901335d811"
   },
   "bundle_files": [
     {
@@ -98,7 +98,7 @@
     },
     {
       "path": "scripts/aws_user_data.sh",
-      "sha256": "07dde1b15ce882f489aa8e5007ffa82487b4b2a3941042d46ad917445e245782"
+      "sha256": "01e4f306275272af9a0cf3870eeceb333c96b5a178a29cf80bad419841f8f210"
     },
     {
       "path": "scripts/compare_return_periods.py",
@@ -130,7 +130,7 @@
     },
     {
       "path": "scripts/prepare_aws.py",
-      "sha256": "db4deaf19cc33f70891b09e9ab4ce443398b9bbaa33c52f999e0276e401a3789"
+      "sha256": "cff2bf23d78f647a45b6234c9cc06f7a4fd062c0f41fe2391bb6e4603d020692"
     },
     {
       "path": "scripts/run_global.py",
@@ -158,7 +158,7 @@
     },
     {
       "path": "tests/test_global_delivery.py",
-      "sha256": "592bce22ff8166e3f577e76806d7dcfd9009c9d4b240533db792ff291a1dca26"
+      "sha256": "b7ce76a22547c48e55cb97c7d232448f4f2b96632e64de7c188985a024fde8ce"
     },
     {
       "path": "tests/test_global_ids.py",
@@ -173,7 +173,7 @@
       "sha256": "ea18d370ad8f4313524eb4a01ebaafc0c09bc9734922a1aabef0bc2b962da25d"
     }
   ],
-  "prepared_at_utc": "2026-11-14T21:06:25.815966+00:00",
+  "prepared_at_utc": "2026-11-14T21:18:13.368914+00:00",
   "outputs": [
     "One combined global hazard/exposure map",
     "Country and cell building counts/shares with unknown coverage",
@@ -183,10 +183,10 @@
   "privacy": "Private owner account S3, private jianzbit GitHub staging; no BIT transfer or merge.",
   "cloudformation_template_validation": "passed",
   "cloudformation": {
-    "stack_name": "jianzbit-wildfire-9b2b1533fa",
-    "change_set_arn": "arn:aws:cloudformation:us-west-2:884776996556:changeSet/review-before-paid-execution/5c67c6bd-1093-4a63-8d42-677a7510f8f6",
-    "stack_arn": "arn:aws:cloudformation:us-west-2:884776996556:stack/jianzbit-wildfire-9b2b1533fa/419bd780-e06f-11f1-a776-06e1cc5c4d4f",
-    "terminate_at_utc": "2026-11-15T21:06:26",
+    "stack_name": "jianzbit-wildfire-393c6cbd38",
+    "change_set_arn": "arn:aws:cloudformation:us-west-2:884776996556:changeSet/review-before-paid-execution/7470260e-00ac-4456-8d09-8a4f302e3add",
+    "stack_arn": "arn:aws:cloudformation:us-west-2:884776996556:stack/jianzbit-wildfire-393c6cbd38/e74f7820-e070-11f1-a23d-06f5cd210861",
+    "terminate_at_utc": "2026-11-15T21:18:14",
     "state": "review_change_set_available_not_executed"
   }
 }

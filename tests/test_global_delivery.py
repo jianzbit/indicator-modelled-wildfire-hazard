@@ -19,6 +19,7 @@ def test_aws_template_has_scoped_external_termination_and_no_inbound_access():
     assert instance["InstanceInitiatedShutdownBehavior"] == "terminate"
     assert instance["MetadataOptions"]["HttpTokens"] == "required"
     disk = instance["BlockDeviceMappings"][0]["Ebs"]
+    assert instance["BlockDeviceMappings"][0]["DeviceName"] == "/dev/xvda"
     assert disk["DeleteOnTermination"] and disk["Encrypted"] and disk["VolumeSize"] == 150
     assert resources["WorkerSecurityGroup"]["Properties"]["SecurityGroupIngress"] == []
     policy = resources["TerminationRole"]["Properties"]["Policies"][0]["PolicyDocument"]["Statement"]

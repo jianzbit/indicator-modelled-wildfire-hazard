@@ -62,7 +62,7 @@ def template():
                 "IamInstanceProfile": ref("WorkerProfile"), "InstanceInitiatedShutdownBehavior": "terminate",
                 "MetadataOptions": {"HttpTokens": "required", "HttpEndpoint": "enabled", "HttpPutResponseHopLimit": 1},
                 "NetworkInterfaces": [{"DeviceIndex": "0", "AssociatePublicIpAddress": True, "SubnetId": ref("SubnetId"), "GroupSet": [ref("WorkerSecurityGroup")]}],
-                "BlockDeviceMappings": [{"DeviceName": "/dev/sda1", "Ebs": {"VolumeType": "gp3", "VolumeSize": 150, "Encrypted": True, "DeleteOnTermination": True}}],
+                "BlockDeviceMappings": [{"DeviceName": "/dev/xvda", "Ebs": {"VolumeType": "gp3", "VolumeSize": 150, "Encrypted": True, "DeleteOnTermination": True}}],
                 "Tags": [{"Key": "Name", "Value": "jianzbit-wildfire-global"}, {"Key": "Owner", "Value": "jianzbit"},
                     {"Key": "RunId", "Value": ref("RunPrefix")}],
                 "UserData": {"Fn::Base64": sub((ROOT / "scripts/aws_user_data.sh").read_text())}}},
@@ -99,10 +99,10 @@ def main():
     instance = aws("ec2", "describe-instance-types", "--region", "us-west-2", "--instance-types", "m7i-flex.large")["InstanceTypes"][0]
     if not instance.get("FreeTierEligible"):
         raise ValueError("Selected instance is not free-plan eligible.")
-    image = aws("ssm", "get-parameter", "--region", "us-west-2", "--name", "/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id")["Parameter"]["Value"]
+    image = aws("ssm", "get-parameter", "--region", "us-west-2", "--name", "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64")["Parameter"]["Value"]
     image_info = aws("ec2", "describe-images", "--region", "us-west-2", "--image-ids", image)["Images"][0]
-    if image_info["OwnerId"] != "099720109477" or image_info["Architecture"] != "x86_64" or image_info["RootDeviceName"] != "/dev/sda1":
-        raise ValueError("Unexpected official Ubuntu image identity/root device.")
+    if image_info["OwnerId"] != "137112412989" or image_info["Architecture"] != "x86_64" or image_info["RootDeviceName"] != "/dev/xvda" or not image_info.get("FreeTierEligible"):
+        raise ValueError("Unexpected official Amazon Linux image identity/root device/eligibility.")
     compute = price("AmazonEC2", {"instanceType": "m7i-flex.large", "location": "US West (Oregon)", "operatingSystem": "Linux", "tenancy": "Shared", "preInstalledSw": "NA", "capacitystatus": "Used"}, "Hrs")
     ebs = price("AmazonEC2", {"volumeApiName": "gp3", "location": "US West (Oregon)", "productFamily": "Storage"}, "GB-Mo")
     paths = [*ROOT.glob("scripts/*.py"), ROOT / "scripts/aws_user_data.sh", *ROOT.glob("tests/*.py"),

@@ -52,7 +52,7 @@ Counts and UUID captures for completed shards are copied to the owner's private 
 | Exact UUID benchmark | All 5,002,132 first-shard IDs captured and exactly sorted; 5,002,132 distinct IDs, zero duplicates; this is not yet the full cross-shard audit |
 | Map/export diagnostic | Explicitly partial first-shard PNG visually inspected; reconciled CSV/GeoTIFF exports created; final map rejects partial input |
 | AWS dependency availability | All pinned dependencies resolved/downloaded as Linux x86_64 Python 3.12 wheels; Linux execution itself is still pending |
-| AWS account/quota | Account identity and default Oregon networking checked; 16-vCPU quota accommodates the selected 2-vCPU instance; live API confirms the instance and official Ubuntu image are free-tier eligible |
+| AWS account/quota | Account identity and default Oregon networking checked; 16-vCPU quota accommodates the selected 2-vCPU instance; live API confirms the instance and official Amazon Linux image are free-tier eligible |
 
 Receipts are in `review/global_tests.xml`, `review/global_shard_benchmark.json`, `review/global_id_benchmark.json` and `review/global_country_validation.json`. The shard benchmark used a country subset to measure the streaming kernel and does not produce national/global estimates. The separately saved full-country check covers Singapore. Source/model accuracy and global representativeness are not independently validated by these checks.
 
@@ -73,6 +73,8 @@ The reviewed proposal is in `review/aws_plan.json`. A CloudFormation change set 
 | Private storage | S3 public access blocked, AES256 encryption, UUID captures expire after seven days; code/results remain owner private |
 
 Rates were read from the official AWS Price List API on 14 November 2026; the plan retains descriptions/effective dates. The estimate is not an invoice-level hard spending cap. The one-time termination schedule has minute precision and retries; the OS timer provides a second control. Retained S3 data incurs storage charges. Free IAM/security-group/schedule metadata is removed with this job's CloudFormation stack after its results are reviewed. [AWS EC2 pricing](https://aws.amazon.com/ec2/pricing/on-demand/) · [IPv4 pricing](https://aws.amazon.com/vpc/pricing/) · [Scheduler timing](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html)
+
+The initial Ubuntu bootstrap exited before producing result/log objects and its instance automatically terminated with no scratch volume remaining. The exact bootstrap cause was not established from the available console output. The corrected startup uses official Amazon Linux with AWS CLI already installed, uploads an early private log, and explicitly installs Python 3.12. Failed bootstrap attempts retain a five-minute diagnostic window before automatic termination; the external deadline still applies. See `review/aws_startup_attempts.json`.
 
 Cloud startup installs the pinned dependencies, runs the available global checks, restores any matching private checkpoints, computes all shards, executes the exact ID audit, then creates the final exports. The startup receipt distinguishes Linux test passes/skips from local checks. S3 result/log synchronization and instance termination run on both success and failure. A failed CloudFormation provisioning attempt rolls back its own resources.
 
