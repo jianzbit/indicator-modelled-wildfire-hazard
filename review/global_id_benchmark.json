@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "identity_sha256": "first-shard-benchmark",
+  "source_rows": 5002132,
+  "exact_distinct_uuid_ids": 5002132,
+  "duplicate_extra_rows": 0,
+  "source_parts": 1,
+  "conversion": "Canonical lowercase UUID strings mapped bijectively to their full 128 bits; no truncated/probabilistic hashes.",
+  "method": "In-place structured 128-bit sort and exact adjacent equality comparison.",
+  "elapsed_seconds": 13.456361207994632,
+  "parts_receipt_sha256": "ad91bae2527f9d162fd1098e4d30d4c2070f0a6f02534504f99fcbdec99b5596",
+  "auditor_sha256": "7acfe0482b810545bde6a8c6245116be1ed0ab8fc5b1d760621a7ff688f3c86a",
+  "scope": "First public source shard only; not a cross-shard global completeness claim.",
+  "source_key": "release/2026-10-21.0/theme=buildings/type=building/part-00000-85375c54-5dfb-57c7-b21d-8b5e5245ad06-c000.zstd.parquet",
+  "total_read_capture_and_sort_seconds": 61.399084417003905
+}

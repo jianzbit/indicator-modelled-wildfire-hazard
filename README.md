@@ -12,7 +12,15 @@ The map uses all 235,731 audited points, the actual delivered hazard cells and s
 
 The [code and pilot review](docs/CODE_REVIEW.md) fixes input identity checks and data-driven reporting, and adds output reconciliation, position/footprint checks and threshold-definition scenarios. The primary counts above are unchanged. This is a local computational review against inspected Forge requirements; it is not formal Forge certification or independent physical validation.
 
-## Separate return-period maps
+## Global run
+
+The selected global product uses the **source-integrated CSIRO classes**, combining RP2/RP10/RP30 into one four-class exposure map. It does not use the earlier uniform FWI >20 comparison as its primary definition.
+
+The pinned global frame contains **2,533,842,612 source building rows in 512 shards**. Metadata, all 219 territorial country features, a complete real five-million-row shard benchmark and an exact 128-bit UUID audit benchmark are prepared. A resumable, bounded-memory global runner and a bounded AWS configuration are available. **The full global computation has not been launched; the paid AWS step awaits an explicit budget.** This is preparation and computational evidence, not a completed global estimate.
+
+Read [global method, validation and AWS execution](docs/GLOBAL_RUN.md), [the prepared AWS plan](review/aws_plan.json), and [the source manifest](data/source/global/building_manifest.json). All development remains in this private personal repository; the draft PR is not merged into BIT.
+
+## Earlier common-threshold comparison
 
 [The RP2/RP10/RP30 comparison](docs/RETURN_PERIOD_COMPARISON.md) uses the same **FWI > 20** numerical cutoff, inventory, common valid cohort, map extent and colors. This common cutoff is an analyst comparison setting; it is **not** an official uniform hazard classification. The original source-integrated indicator uses different FWI thresholds for the three return periods.
 

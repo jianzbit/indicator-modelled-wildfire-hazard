@@ -1,0 +1,190 @@
+{
+  "status": "prepared_not_launched",
+  "account_id": "884776996556",
+  "region": "us-west-2",
+  "instance_type": "r7i.2xlarge",
+  "vcpus": 8,
+  "memory_gib": 64,
+  "workers": 4,
+  "ebs_gib": 150,
+  "max_instance_hours": 24,
+  "worker_command_timeout_hours": 22,
+  "compute_price": {
+    "usd": 0.5292,
+    "unit": "Hrs",
+    "description": "$0.5292 per On Demand Linux r7i.2xlarge Instance Hour",
+    "effective_date": "2026-11-01T00:00:00Z"
+  },
+  "ebs_price": {
+    "usd": 0.08,
+    "unit": "GB-Mo",
+    "description": "$0.08 per GB-month of General Purpose (gp3) provisioned storage - US West (Oregon)",
+    "effective_date": "2026-11-01T00:00:00Z"
+  },
+  "public_ipv4_usd_per_hour": 0.005,
+  "max_24h_compute_ebs_ipv4_estimate_usd": 13.215320547945206,
+  "requested_budget_usd": 20,
+  "cost_limits": "24-hour external termination schedule plus OS timer; estimate excludes tax, S3 storage/requests and does not constitute an AWS invoice-level hard cap.",
+  "source_release": "2026-10-21.0",
+  "source_rows": 2533842612,
+  "source_shards": 512,
+  "manifest_sha256": "8083c31ecc64c0b95f7f04669de52c501e2a50ebafe2e2f494fc3061291cfa97",
+  "country_snapshot_sha256": "c5e56fb120135da343762a62f4db7e92953279994f5c59308731ce08db513282",
+  "image_id": "ami-0346507e743a5ffc6",
+  "image_name": "ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261108",
+  "vpc_id": "vpc-0ec36e444e17b33eb",
+  "subnet_id": "subnet-0ba61e0246b49f03a",
+  "artifact_bucket": "jianzbit-wildfire-884776996556-usw2",
+  "run_prefix": "20261114-global-8083c31e-7f2d7b76",
+  "bundle": {
+    "path": "review/aws_runtime/job.tar.gz",
+    "bytes": 82731494,
+    "sha256": "7f2d7b763468739c70c976f54dd6dee553895b4e18635a91c07cd4daa8a1aefc"
+  },
+  "template": {
+    "path": "review/aws_runtime/cloudformation.json",
+    "sha256": "b76fb8a8df1e4797b7ae1602590a39f61f42fa823d1e27fbc64a48e6e16ee4ba"
+  },
+  "bundle_files": [
+    {
+      "path": "config/input_lock.json",
+      "sha256": "d9629a6d2be774d7e73181d1ad4212b9284ae92e3e8cc62d7784b1ffd5f52a98"
+    },
+    {
+      "path": "config/sources.json",
+      "sha256": "5ba493622ffffd753ea1d0c219505112d8d0076c556c4977c0f3e19b7149eeb9"
+    },
+    {
+      "path": "data/source/csiro_wf_max_fwi_rp10.tif",
+      "sha256": "79fc7a15f30b19ecaf5b20082fef1d5af9c3690b5e776bf9e81383955864bbab"
+    },
+    {
+      "path": "data/source/csiro_wf_max_fwi_rp2.tif",
+      "sha256": "82c3930b15cb4b313fe96abb19e44f620c271628dbd242102950e12fcab089a7"
+    },
+    {
+      "path": "data/source/csiro_wf_max_fwi_rp30.tif",
+      "sha256": "a61a1620c6106c10abe0cdf36156068deed48c978714536c079bc1c671b0e591"
+    },
+    {
+      "path": "data/source/global/building_manifest.json",
+      "sha256": "8083c31ecc64c0b95f7f04669de52c501e2a50ebafe2e2f494fc3061291cfa97"
+    },
+    {
+      "path": "data/source/global/country_snapshot.json",
+      "sha256": "1660f765e2ae240d33aac67da74709da4a9336eae92852ba839578bf84b87cba"
+    },
+    {
+      "path": "data/source/global/country_territories.parquet",
+      "sha256": "c5e56fb120135da343762a62f4db7e92953279994f5c59308731ce08db513282"
+    },
+    {
+      "path": "requirements-map.lock.txt",
+      "sha256": "855049ca2d46641a546959d52e98799622fd1211e32456d87a6c78d51c4252fd"
+    },
+    {
+      "path": "requirements-pilot.lock.txt",
+      "sha256": "dfbe7633f44cd5c86ac763798755be41ec8a570b2425a753dcc319fd268929b3"
+    },
+    {
+      "path": "scripts/audit_global_ids.py",
+      "sha256": "7acfe0482b810545bde6a8c6245116be1ed0ab8fc5b1d760621a7ff688f3c86a"
+    },
+    {
+      "path": "scripts/audit_sources.py",
+      "sha256": "7d3f0e86f75dd107a8ae6e2584f5475bbdf4e4cf8943fc311b128bb544c0e91e"
+    },
+    {
+      "path": "scripts/aws_user_data.sh",
+      "sha256": "65ea9eebb00cf28c041d68054240327d88ea9775d2019b5a8a41acf18e8a29a8"
+    },
+    {
+      "path": "scripts/compare_return_periods.py",
+      "sha256": "27f09693bd605fa8352037843e34b436dd0fb59acea471216bd52d002d145845"
+    },
+    {
+      "path": "scripts/deploy_aws.py",
+      "sha256": "a8571e7e10f207c8edd3b49e53129c82c1aaf6473cc674e80018d83f57119b04"
+    },
+    {
+      "path": "scripts/fwi_threshold.py",
+      "sha256": "20f3786d64fa9daa145bbda7a4cc93337d7fd59d1ce383348e9be5a0963d3696"
+    },
+    {
+      "path": "scripts/global_preflight.py",
+      "sha256": "6530a8ad59e29e8a8076ff21cd0556b6c4e4f4b0126760aebbb295bf27d2d0cc"
+    },
+    {
+      "path": "scripts/launch_global.py",
+      "sha256": "acaa6f969f8a6d0ec8ff60c2bbcc6e966d8a16c5a11018653cc074bd91d372be"
+    },
+    {
+      "path": "scripts/map_global.py",
+      "sha256": "c9eef48c0c4a55518fea7f6d234e32059fabaf0c85a3773d18e37cf568773f12"
+    },
+    {
+      "path": "scripts/map_singapore.py",
+      "sha256": "10c5d81223537fc4a16c8ca3e796707c499a8b2098c302171889358e1515fb0a"
+    },
+    {
+      "path": "scripts/prepare_aws.py",
+      "sha256": "b2b9cb989208b393d8fd3f2ae9702507f252b8045f8edb71ba0961bfba461442"
+    },
+    {
+      "path": "scripts/run_global.py",
+      "sha256": "d1553352cd99d303935432759a4ab25826f2568213a552696726bb92b74fdca5"
+    },
+    {
+      "path": "scripts/run_singapore.py",
+      "sha256": "d1165ad7e45e94661866a5ac3e493bae13e0df7fad571ecdf079d84b1747cd34"
+    },
+    {
+      "path": "scripts/verify_pilot.py",
+      "sha256": "3a29c0b00af11543d021da9abb505c04bd796a2cf503b3d6bb253111c0144503"
+    },
+    {
+      "path": "scripts/write_pilot_report.py",
+      "sha256": "97f1ce22e80772745a205127062b10241c2a7ca6295790e70a777ac9a5e344df"
+    },
+    {
+      "path": "tests/test_fwi_threshold.py",
+      "sha256": "a8889b03a31b9f313d1db5b24da372f74e1009094185fafb7d4b8ce0811f2876"
+    },
+    {
+      "path": "tests/test_global.py",
+      "sha256": "f6e85aff120faf33358c86d8032828481984227ef6e293051dcae92c71937feb"
+    },
+    {
+      "path": "tests/test_global_delivery.py",
+      "sha256": "e78d781eec5b924f3ae3611a7f0c9b2112eac35cf2e05aa1259f9d513632e86c"
+    },
+    {
+      "path": "tests/test_global_ids.py",
+      "sha256": "ee1f77043aa4eeb52de13b0c23d614d9a341a2a2ed914382a6ae2c01ed0ae69f"
+    },
+    {
+      "path": "tests/test_pilot.py",
+      "sha256": "29e387fabd2d24db5ed2a702995ef323ed3076c781d574cf4cfaaa1a7376e896"
+    },
+    {
+      "path": "tests/test_verification.py",
+      "sha256": "ea18d370ad8f4313524eb4a01ebaafc0c09bc9734922a1aabef0bc2b962da25d"
+    }
+  ],
+  "prepared_at_utc": "2026-11-14T20:55:13.267077+00:00",
+  "outputs": [
+    "One combined global hazard/exposure map",
+    "Country and cell building counts/shares with unknown coverage",
+    "Exact global UUID distinct audit",
+    "Source/code/runtime/QA receipts"
+  ],
+  "privacy": "Private owner account S3, private jianzbit GitHub staging; no BIT transfer or merge.",
+  "cloudformation_template_validation": "passed",
+  "cloudformation": {
+    "stack_name": "jianzbit-wildfire-7f2d7b7634",
+    "change_set_arn": "arn:aws:cloudformation:us-west-2:884776996556:changeSet/review-before-paid-execution/5f2e882f-40c8-4820-aa75-094e01e19351",
+    "stack_arn": "arn:aws:cloudformation:us-west-2:884776996556:stack/jianzbit-wildfire-7f2d7b7634/b0b0f440-e06d-11f1-88aa-06395501dcfd",
+    "terminate_at_utc": "2026-11-15T20:55:13",
+    "state": "review_change_set_available_not_executed"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "benchmark": {
+    "identity_sha256": "benchmark-only-v1",
+    "key": "release/2026-10-21.0/theme=buildings/type=building/part-00000-85375c54-5dfb-57c7-b21d-8b5e5245ad06-c000.zstd.parquet",
+    "expected_rows": 5002132,
+    "shard_id_check": {
+      "rows": 5002132,
+      "distinct_ids": 5002132,
+      "scope": "within shard"
+    },
+    "processed_rows": 5002132,
+    "retained_points": 5002132,
+    "exclusions": {},
+    "next_row_group": 128,
+    "complete": true,
+    "elapsed_seconds": 235.53418404200056,
+    "id_check_seconds": 60.76093208300881,
+    "independent_computational_sample_points": 128,
+    "country_cache_sample_points": 128,
+    "peak_rss_bytes": 1022427136
+  },
+  "total_seconds": 297.3301974579954,
+  "scope": "First source shard; country feature subset for performance and native-grid QA only. Not national/global estimates."
+}

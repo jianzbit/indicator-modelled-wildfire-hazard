@@ -1,0 +1,276 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Owner-private global CSIRO/Overture computation; one bounded EC2 worker; no BIT integration.",
+  "Parameters": {
+    "ArtifactBucket": {
+      "Type": "String"
+    },
+    "RunPrefix": {
+      "Type": "String"
+    },
+    "BundleSha256": {
+      "Type": "String"
+    },
+    "ImageId": {
+      "Type": "String"
+    },
+    "VpcId": {
+      "Type": "String"
+    },
+    "SubnetId": {
+      "Type": "String"
+    },
+    "TerminateAt": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "WorkerRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "ec2.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+        ],
+        "Policies": [
+          {
+            "PolicyName": "PrivateRunArtifactsOnly",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject",
+                    "s3:AbortMultipartUpload",
+                    "s3:ListMultipartUploadParts"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:s3:::${ArtifactBucket}/${RunPrefix}/*"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:ListBucket",
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:s3:::${ArtifactBucket}"
+                  },
+                  "Condition": {
+                    "StringLike": {
+                      "s3:prefix": [
+                        {
+                          "Fn::Sub": "${RunPrefix}"
+                        },
+                        {
+                          "Fn::Sub": "${RunPrefix}/*"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:GetBucketLocation",
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:s3:::${ArtifactBucket}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "WorkerProfile": {
+      "Type": "AWS::IAM::InstanceProfile",
+      "Properties": {
+        "Roles": [
+          {
+            "Ref": "WorkerRole"
+          }
+        ]
+      }
+    },
+    "WorkerSecurityGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "No inbound connections; package and S3/SSM outbound access only",
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "SecurityGroupIngress": [],
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIp": "0.0.0.0/0"
+          },
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "CidrIp": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    "ComputeInstance": {
+      "Type": "AWS::EC2::Instance",
+      "Properties": {
+        "ImageId": {
+          "Ref": "ImageId"
+        },
+        "InstanceType": "r7i.2xlarge",
+        "IamInstanceProfile": {
+          "Ref": "WorkerProfile"
+        },
+        "InstanceInitiatedShutdownBehavior": "terminate",
+        "MetadataOptions": {
+          "HttpTokens": "required",
+          "HttpEndpoint": "enabled",
+          "HttpPutResponseHopLimit": 1
+        },
+        "NetworkInterfaces": [
+          {
+            "DeviceIndex": "0",
+            "AssociatePublicIpAddress": true,
+            "SubnetId": {
+              "Ref": "SubnetId"
+            },
+            "GroupSet": [
+              {
+                "Ref": "WorkerSecurityGroup"
+              }
+            ]
+          }
+        ],
+        "BlockDeviceMappings": [
+          {
+            "DeviceName": "/dev/sda1",
+            "Ebs": {
+              "VolumeType": "gp3",
+              "VolumeSize": 150,
+              "Encrypted": true,
+              "DeleteOnTermination": true
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "jianzbit-wildfire-global"
+          },
+          {
+            "Key": "Owner",
+            "Value": "jianzbit"
+          },
+          {
+            "Key": "RunId",
+            "Value": {
+              "Ref": "RunPrefix"
+            }
+          }
+        ],
+        "UserData": {
+          "Fn::Base64": {
+            "Fn::Sub": "#!/bin/bash\n# CloudFormation Fn::Sub template. Contains resource references, never credentials.\nset -euo pipefail\nmkdir -p /opt/wildfire\ncd /opt/wildfire\nexec > >(tee -a /var/log/wildfire-bootstrap.log) 2>&1\nexport AWS_DEFAULT_REGION='${AWS::Region}'\nexport AWS_PAGER=''\n\nfinish() {\n  job_status=$?\n  trap - EXIT\n  set +e\n  printf '{\"exit_code\":%s}\\n' \"$job_status\" > completion.json\n  aws s3 sync results/global 's3://${ArtifactBucket}/${RunPrefix}/results' --exclude run.lock --only-show-errors\n  aws s3 sync data/global_ids 's3://${ArtifactBucket}/${RunPrefix}/uuid128' --exclude global_uuid128.sorted.bin --exclude audit.json --only-show-errors\n  aws s3 cp completion.json 's3://${ArtifactBucket}/${RunPrefix}/completion.json' --only-show-errors\n  aws s3 cp /var/log/wildfire-bootstrap.log 's3://${ArtifactBucket}/${RunPrefix}/bootstrap.log' --only-show-errors\n  /sbin/shutdown -h now\n  exit \"$job_status\"\n}\ntrap finish EXIT\n# Independent OS timer, in addition to the external one-time EC2 termination schedule.\n/sbin/shutdown -h +1440\nexport DEBIAN_FRONTEND=noninteractive\napt-get update -qq\napt-get install -y -qq python3-venv awscli ca-certificates\naws s3 cp 's3://${ArtifactBucket}/${RunPrefix}/input/job.tar.gz' job.tar.gz --only-show-errors\nprintf '%s  job.tar.gz\\n' '${BundleSha256}' | sha256sum --check -\ntar -xzf job.tar.gz\npython3 -m venv .venv\n.venv/bin/python -m pip install --disable-pip-version-check -r requirements-pilot.lock.txt -r requirements-map.lock.txt\nmkdir -p results/global data/global_ids\naws s3 sync 's3://${ArtifactBucket}/${RunPrefix}/results/partitions' results/global/partitions --only-show-errors\naws s3 sync 's3://${ArtifactBucket}/${RunPrefix}/uuid128' data/global_ids --only-show-errors\n.venv/bin/python -m pytest -q tests/test_global.py tests/test_global_ids.py --junitxml=results/global/cloud_tests.xml\ntimeout --signal=TERM --kill-after=120s 22h .venv/bin/python -u scripts/run_global.py \\\n  --workers 4 --id-audit-directory data/global_ids \\\n  --checkpoint-s3-prefix 's3://${ArtifactBucket}/${RunPrefix}'\n"
+          }
+        }
+      }
+    },
+    "TerminationRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "scheduler.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:SourceAccount": {
+                    "Ref": "AWS::AccountId"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "TerminateOnlyThisWorker",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "ec2:TerminateInstances",
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:instance/${ComputeInstance}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "TerminationSchedule": {
+      "Type": "AWS::Scheduler::Schedule",
+      "Properties": {
+        "ScheduleExpression": {
+          "Fn::Sub": "at(${TerminateAt})"
+        },
+        "ScheduleExpressionTimezone": "UTC",
+        "FlexibleTimeWindow": {
+          "Mode": "OFF"
+        },
+        "Target": {
+          "Arn": "arn:aws:scheduler:::aws-sdk:ec2:terminateInstances",
+          "RoleArn": {
+            "Fn::GetAtt": [
+              "TerminationRole",
+              "Arn"
+            ]
+          },
+          "Input": {
+            "Fn::Sub": "{\"InstanceIds\":[\"${ComputeInstance}\"]}"
+          },
+          "RetryPolicy": {
+            "MaximumRetryAttempts": 2,
+            "MaximumEventAgeInSeconds": 300
+          }
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "InstanceId": {
+      "Value": {
+        "Ref": "ComputeInstance"
+      }
+    },
+    "Artifacts": {
+      "Value": {
+        "Fn::Sub": "s3://${ArtifactBucket}/${RunPrefix}/"
+      }
+    }
+  }
+}

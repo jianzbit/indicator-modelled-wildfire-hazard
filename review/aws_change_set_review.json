@@ -1,0 +1,40 @@
+{
+  "Status": "CREATE_COMPLETE",
+  "StatusReason": null,
+  "ExecutionStatus": "AVAILABLE",
+  "Capabilities": [
+    "CAPABILITY_IAM"
+  ],
+  "resources": [
+    {
+      "action": "Add",
+      "type": "AWS::EC2::Instance",
+      "id": "ComputeInstance"
+    },
+    {
+      "action": "Add",
+      "type": "AWS::IAM::Role",
+      "id": "TerminationRole"
+    },
+    {
+      "action": "Add",
+      "type": "AWS::Scheduler::Schedule",
+      "id": "TerminationSchedule"
+    },
+    {
+      "action": "Add",
+      "type": "AWS::IAM::InstanceProfile",
+      "id": "WorkerProfile"
+    },
+    {
+      "action": "Add",
+      "type": "AWS::IAM::Role",
+      "id": "WorkerRole"
+    },
+    {
+      "action": "Add",
+      "type": "AWS::EC2::SecurityGroup",
+      "id": "WorkerSecurityGroup"
+    }
+  ]
+}

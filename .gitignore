@@ -8,3 +8,9 @@ data/source/*.state
 data/source/*.pdf
 results/*.parquet
 !results/singapore_points.parquet
+data/source/global/metadata/
+data/source/global/country_parts/
+data/source/global/*.parquet
+data/global_ids/
+results/global/
+review/aws_runtime/

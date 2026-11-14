@@ -1,0 +1,15 @@
+{
+  "country_snapshot_sha256": "c5e56fb120135da343762a62f4db7e92953279994f5c59308731ce08db513282",
+  "country_index": {
+    "valid_country_codes": 219,
+    "invalid_features": [],
+    "quarantined_country_codes": [],
+    "assignment": "Unique valid territorial country covering point; overlaps remain ambiguous; no political precedence imposed."
+  },
+  "singapore_baseline_points": 235731,
+  "global_unique_country_assignment_of_singapore_baseline": {
+    "SG": 235731
+  },
+  "elapsed_seconds": 4.726927583003999,
+  "scope": "Country assignment cache versus retained Singapore point cohort; overlapping territorial countries are ambiguous under global no-double-count policy."
+}
