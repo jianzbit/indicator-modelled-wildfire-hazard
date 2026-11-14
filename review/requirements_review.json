@@ -1,0 +1,29 @@
+{
+  "review_date": "2026-11-14",
+  "review_session_id": "150a03a5-728b-4869-a4c9-43263ae8f70a",
+  "repository": "jianzbit/indicator-modelled-wildfire-hazard",
+  "baseline_commit": "98d82b764849d93cea2eec0ccda840c22136a308",
+  "branch": "codex/review-singapore-pilot",
+  "requirements": [
+    {
+      "slug": "indicators/process",
+      "updated_at": "2026-11-12T15:25:17.811307Z"
+    },
+    {
+      "slug": "guidelines/methodology",
+      "updated_at": "2026-08-29T15:35:22.523747Z"
+    }
+  ],
+  "formal_forge_review": "unavailable_personal_repository_not_tracked",
+  "review_disposition": "local_computational_review_against_inspected_forge_requirements",
+  "private_evidence": [
+    "docs/CODE_REVIEW.md",
+    "docs/SINGAPORE_PILOT.md",
+    "review/computational_verification.json"
+  ],
+  "primary_counts_changed": false,
+  "primary_point_bytes_changed": false,
+  "physical_scientific_validation": "not_established",
+  "bit_merge": "not_performed",
+  "future_BIT_integration": "Requires separate review and consultation on the actual tracked tree/base."
+}

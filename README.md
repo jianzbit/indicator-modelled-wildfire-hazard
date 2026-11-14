@@ -6,6 +6,8 @@ The first pilot covers Singapore using Overture Buildings `2026-10-21.0` and Wor
 
 Read the [Indicator Card](docs/INDICATOR_CARD.md), [Singapore pilot report](docs/SINGAPORE_PILOT.md) and [machine-readable result](results/singapore_summary.json).
 
+The [code and pilot review](docs/CODE_REVIEW.md) fixes input identity checks and data-driven reporting, and adds output reconciliation, position/footprint checks and threshold-definition scenarios. The primary counts above are unchanged. This is a local computational review against inspected Forge requirements; it is not formal Forge certification or independent physical validation.
+
 ## Reproduce
 
 Python 3.12 was used. The raw Overture regional query extracts are retained locally, with hashes in the result manifest, and excluded from Git. The derived per-point result is included in this private repository. Overture public releases have limited retention; the analyst must preserve the pinned extracts for later exact replay.
@@ -14,17 +16,20 @@ Python 3.12 was used. The raw Overture regional query extracts are retained loca
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-pilot.lock.txt
 bash scripts/download_singapore.sh
-.venv/bin/python scripts/run_singapore.py
-.venv/bin/python -m pytest -q
+bash scripts/review_pilot.sh
 ```
 
 The input manifest retains the three small public World Bank TIFFs. The technical PDF is a separately licensed inspection source and is not part of the code package. The source-only audit additionally expects that retained PDF; its URL is in `config/sources.json`.
+
+`config/input_lock.json` locks the retained raw extract bytes and acquisition semantics before computation. The download command keeps an existing complete extract instead of overwriting it. A fresh download may change row order, serialization or sources; its bytes must be reviewed as a new input snapshot if the lock does not match. Do not replace the lock simply to bypass a failed comparison. Missing local extracts or public release expiry make exact replay unavailable until the retained original inputs are supplied. Timestamps and machine-local sidecar paths are not dataset identity.
 
 ## Interpretation
 
 Each unique `building` ID contributes one point-on-surface; `building_part` is not queried. The point must be covered by the pinned Singapore territorial country feature. All three FWI return levels must be finite, positive and nondecreasing. Zero-support ambiguity and anomalous return levels stay unknown. Ordered thresholds are RP2>30 for high, otherwise RP10>20 for medium, otherwise RP30>15 for low, and otherwise very low on qualified support.
 
 The 235,731 points occupy five coarse hazard cells. A second pixel reader/indexer agrees for all points, and centroid substitution changes no class. These computational checks share the source tags and points and do not validate physical fire risk. The land-clipped country feature retains 229,042 points; this boundary sensitivity is part of the result.
+
+The footprint high-or-medium endpoint is 230,908, 23 more than representative-point assignment. Cardinal 100/1000 m shifts are explicitly labelled stress scenarios. Altering only the medium cutoff from the published 20 to 18 or 22 changes the medium share to 100% or 0%, respectively. These are changes of definition, not confidence limits; the primary source-defined cutoff remains 20.
 
 ## Data attribution and code availability
 
