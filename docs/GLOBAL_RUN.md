@@ -56,9 +56,9 @@ Counts and UUID captures for completed shards are copied to the owner's private 
 
 Receipts are in `review/global_tests.xml`, `review/global_shard_benchmark.json`, `review/global_id_benchmark.json` and `review/global_country_validation.json`. The shard benchmark used a country subset to measure the streaming kernel and does not produce national/global estimates. The separately saved full-country check covers Singapore. Source/model accuracy and global representativeness are not independently validated by these checks.
 
-## Concrete AWS configuration — active credit-only run
+## Concrete AWS configuration — completed credit-only run
 
-The reviewed plan snapshot is in `review/aws_plan.json`; actual execution is separately recorded in `review/aws_launch_receipt.json`. The corrected run is active: real Linux checks passed 10 tests with one source-dependent regression skipped, code hashes match the private source, and completed shard/checkpoint objects are reaching private S3. The global result and exact cross-shard audit are still incomplete. The user explicitly chose **to keep the Free plan and adjust to a compatible small instance**. The earlier 64 GiB proposal is superseded and unexecuted. The revised attempt uses a US$5 credit budget and the existing Free plan. Deployment checks both the active Free plan and instance eligibility again and never upgrades the account.
+The reviewed plan snapshot is in `review/aws_plan.json`; launch is separately recorded in `review/aws_launch_receipt.json`. The corrected run completed successfully at 03:10 UTC on 15 November 2026: all 512 shards and 2,533,842,612 source rows were processed, the exact full-width UUID audit passed with zero duplicates, and final exports were preserved privately. See [actual results and interpretation](GLOBAL_RESULTS.md), `review/aws_completion_receipt.json` and `review/global_delivery_verification.json`. Linux checks passed 10 with one source-dependent regression skipped; code hashes match the retained source. The user explicitly chose **to keep the Free plan and adjust to a compatible small instance**. The earlier 64 GiB proposal is superseded and unexecuted. The attempt used a US$5 credit budget and the existing Free plan. Deployment checks the active Free plan and instance eligibility and never upgrades the account.
 
 | Item | Configuration |
 |---|---|

@@ -81,7 +81,7 @@ Executed Singapore sensitivities: centroid replacement changes no class; territo
 
 Show class counts, classified shares, coverage, unknown counts, source baseline and native support together. Maps must distinguish unknown from very low and retain the coarse hazard grid. The proposed headline is a screening proxy for mapped buildings in weather-hazard cells; it does not estimate burned, damaged or destroyed buildings, expected loss or annual ignition probability.
 
-The Singapore pilot is executed and is described in `docs/SINGAPORE_PILOT.md`, `results/singapore_summary.json`, `results/singapore_cells.csv` and the locally retained per-point Parquet. Five hazard pixels contribute; centroid class sensitivity is zero. The land-clipped reporting alternative retains 229,042 points, 6,689 fewer than the territorial baseline, so the reporting boundary matters. Full global extraction and a production national/global series remain pending. Reproduce the source audit with:
+The Singapore pilot is executed and is described in `docs/SINGAPORE_PILOT.md`, `results/singapore_summary.json`, `results/singapore_cells.csv` and the locally retained per-point Parquet. Five hazard pixels contribute; centroid class sensitivity is zero. The land-clipped reporting alternative retains 229,042 points, 6,689 fewer than the territorial baseline, so the reporting boundary matters. Global computation and its exact UUID audit subsequently completed; [the global report](GLOBAL_RESULTS.md) preserves their exploratory scope and the interpretation review prompted by the broad High fire-weather class. A scientifically reviewed production national/global series remains pending. Reproduce the source audit with:
 
 ```sh
 python3 -m pip install -r requirements-source-audit.txt

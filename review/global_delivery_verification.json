@@ -1,0 +1,196 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-11-15T05:24:03.687583+00:00",
+  "scope": "Local reconciliation and hash verification of actual completed AWS artifacts; not physical wildfire model validation or an independent rerun of all building geometries.",
+  "checks": [
+    {
+      "name": "successful_completion",
+      "status": "passed",
+      "details": "Exit 0, 512/512 shards complete"
+    },
+    {
+      "name": "exact_global_uuid_audit",
+      "status": "passed",
+      "details": "All 2,533,842,612 full-width UUIDs distinct; no duplicate extra rows"
+    },
+    {
+      "name": "input_code_hashes",
+      "status": "passed",
+      "details": "Downloaded identity matches retained input manifest, all three rasters, country snapshot and kernel code"
+    },
+    {
+      "name": "renderer_provenance",
+      "status": "passed",
+      "details": "Map provenance hashes match actual summary, count arrays, renderer and country snapshot"
+    },
+    {
+      "name": "output_hashes",
+      "status": "passed",
+      "details": "All five map/CSV/GeoTIFF output hashes and sizes match cloud provenance"
+    },
+    {
+      "name": "native_grid_country_array_totals",
+      "status": "passed",
+      "details": "All five class totals reconcile across native-offset count arrays, country arrays and full source inventory"
+    },
+    {
+      "name": "country_csv_totals",
+      "status": "passed",
+      "details": "Country CSV rows including unassigned/ambiguous reconcile to every class and full inventory"
+    },
+    {
+      "name": "singapore_global_regression",
+      "status": "passed",
+      "details": "Global SG row exactly reproduces all Singapore pilot counts"
+    },
+    {
+      "name": "cell_csv_totals",
+      "status": "passed",
+      "details": "Every occupied CSV cell matches arrays; class totals and outside-footprint unknowns reconcile"
+    },
+    {
+      "name": "native_count_geotiff",
+      "status": "passed",
+      "details": "Native count GeoTIFF matches array slice; outside-footprint points remain only in CSV/summary"
+    },
+    {
+      "name": "native_class_geotiff",
+      "status": "passed",
+      "details": "All native class cells match preserved array"
+    },
+    {
+      "name": "unknown_reconciliation",
+      "status": "passed",
+      "details": "Unknown causes sum exactly; classified plus unknown equals full mapped inventory"
+    }
+  ],
+  "native_raster": {
+    "crs": "EPSG:4326",
+    "transform": [
+      0.5,
+      0.0,
+      -180.3125,
+      0.0,
+      -0.5,
+      75.25,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "shape": [
+      267,
+      720
+    ]
+  },
+  "outside_native_footprint_points": 45637,
+  "country_rows": 221,
+  "singapore": {
+    "country_code": "SG",
+    "mapped_points": "235731",
+    "classified_points": "235731",
+    "high": "0",
+    "medium": "230885",
+    "low": "4846",
+    "very_low": "0",
+    "unknown": "0",
+    "classification_coverage_percent": "100.0",
+    "high_percent_of_classified": "0.0",
+    "medium_percent_of_classified": "97.94426698228065",
+    "low_percent_of_classified": "2.0557330177193496",
+    "very_low_percent_of_classified": "0.0"
+  },
+  "artifacts": [
+    {
+      "name": "bootstrap.log",
+      "bytes": 2198318,
+      "sha256": "adf0c7444b9fff806be182d3e81fc5af2a3daf0ccd46ec04e15856e595b2c476"
+    },
+    {
+      "name": "cell_counts.csv",
+      "bytes": 987055,
+      "sha256": "dbb15c152cd067ddc5205bb21e75cd98928155a9bd176a62cd0f74445723bba2"
+    },
+    {
+      "name": "cloud_tests.xml",
+      "bytes": 1990,
+      "sha256": "c9b88b2eb8498198df517fbe661790d2a1e983174022962d9c40b0e8a8c68e13"
+    },
+    {
+      "name": "completion.json",
+      "bytes": 16,
+      "sha256": "d24219f6de94b955cf36d25bd2aca88e2d35eef45b9317b7083f55ec8fe9653c"
+    },
+    {
+      "name": "country_counts.csv",
+      "bytes": 18667,
+      "sha256": "0e91d22d95530d9a837fea61a3f4f366bf97f749a09416f0960c137d9cd909cd"
+    },
+    {
+      "name": "counts.npz",
+      "bytes": 181103,
+      "sha256": "e1b1bdf3090bdd88093ca9fc550ab8eb1649bdfa54f1a3976bd97583199994fa"
+    },
+    {
+      "name": "execution.json",
+      "bytes": 149,
+      "sha256": "5b9d174b3d841e7a0ed5ae240810e859ce9929ea83d6aed8202dccf77f7ae680"
+    },
+    {
+      "name": "global_building_counts_native_grid.tif",
+      "bytes": 159031,
+      "sha256": "fd88510b128a777fd6309316062015adf9e2b5ee7e9b2f0b608164f00ee083bc"
+    },
+    {
+      "name": "global_fire_weather_classes_native_grid.tif",
+      "bytes": 10841,
+      "sha256": "287f78da993537158f27f0ee77dacb0e2acdbb0a6f1f062ad1b30ef279cde507"
+    },
+    {
+      "name": "global_fire_weather_exposure.png",
+      "bytes": 365927,
+      "sha256": "82e4d3a3cd27be7ec73759cbe00aef52500eb1a2d60237ee09738e95ea1a924b"
+    },
+    {
+      "name": "global_fire_weather_exposure.svg",
+      "bytes": 1008971,
+      "sha256": "d2888884c47584d8ff2fc36fa652ca2b2e0d8794bb591f8ac834d6dc1faa6c54"
+    },
+    {
+      "name": "id_audit.json",
+      "bytes": 877,
+      "sha256": "ae94e4f3413db6a87ad804a21655657c572522be50f594e4be8f26300b0bddf7"
+    },
+    {
+      "name": "identity.json",
+      "bytes": 1494,
+      "sha256": "9747de718579095bea0ecf04bebc3c2f6a4f487518964bf7198eeab37298fff7"
+    },
+    {
+      "name": "map_provenance.json",
+      "bytes": 1241,
+      "sha256": "e1233eecb14654b7829f7529a4fd3860c99f7f67e7259bbc34f40a0b3be68424"
+    },
+    {
+      "name": "summary.json",
+      "bytes": 2299,
+      "sha256": "d3c1ad397c792cad11d3f4fb3d496aa07dbe0a4ccac1b503b406e4c7d63d2c76"
+    }
+  ],
+  "visual_inspection": {
+    "status": "passed",
+    "details": "Inspected actual cloud PNG: title, legend, source baseline, counts, coarse occupied grid and scope notes readable."
+  },
+  "source_interpretation_recheck": {
+    "status": "completed_with_scope_limitation",
+    "report_sha256": "102f1079bb7aff6666ffd6bea36d9ebf7258bcd09c092cfe6cd19032fef2fccd",
+    "pdf_pages_visually_inspected": [
+      9,
+      17,
+      18,
+      21
+    ],
+    "source_figure_9_comparison": "Qualitative broad High pattern agrees; no independent pixel geolocation validation claimed.",
+    "limitation": "High is a source fire-weather category, not actual building wildfire risk or a wildfire footprint. Fuel/ignition/vulnerability are not modelled for individual buildings."
+  },
+  "archive_directory": "results/global-2026-10-21.0"
+}

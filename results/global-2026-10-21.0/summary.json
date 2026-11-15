@@ -1,0 +1,61 @@
+{
+  "status": "global_exact_id_exploratory_complete",
+  "complete": true,
+  "completed_shards": 512,
+  "total_shards": 512,
+  "source_rows_expected": 2533842612,
+  "source_rows_processed": 2533842612,
+  "source_row_progress_percent": 100.0,
+  "safely_checkpointed_rows_in_partial_shards": 0,
+  "retained_mapped_building_points": 2533842612,
+  "classified_points": 2407417763,
+  "exclusions": {},
+  "class_counts": {
+    "high": 1946200467,
+    "medium": 385048898,
+    "low": 52466379,
+    "very_low": 23702019,
+    "unknown": 126424849
+  },
+  "class_percent_of_classified": {
+    "high": 80.84182549914998,
+    "medium": 15.994270039786194,
+    "low": 2.1793632915052976,
+    "very_low": 0.98454116955853
+  },
+  "class_percent_of_retained_inventory": {
+    "high": 76.80826179901658,
+    "medium": 15.196243688398432,
+    "low": 2.0706250163891395,
+    "very_low": 0.9354179650997203,
+    "unknown": 4.989451531096123
+  },
+  "classification_coverage_percent": 95.01054846890388,
+  "unknown_reasons": {
+    "outside_extent": 45637,
+    "return_level_inversion": 3652472,
+    "zero_support_ambiguous": 122726740
+  },
+  "release": "2026-10-21.0",
+  "hazard_baseline": "1981-2016",
+  "identity_sha256": "a8a087f85e884591fddc398bb930bc975df78ae96c422df4ba55b8995e350440",
+  "country_assignment": {
+    "valid_country_codes": 219,
+    "invalid_features": [],
+    "quarantined_country_codes": [],
+    "assignment": "Unique valid territorial country covering point; overlaps remain ambiguous; no political precedence imposed."
+  },
+  "independent_computational_sample_points": 84224,
+  "country_cache_sample_points": 84224,
+  "sum_partition_processing_seconds": 19782.867147509016,
+  "peak_worker_rss_bytes": 4670275584,
+  "estimated_remaining_seconds_at_observed_row_rate": 0.0,
+  "global_cross_file_distinct_audit": "passed",
+  "updated_at_utc": "2026-11-15T03:10:01.807346+00:00",
+  "limitations": [
+    "Partial runs are not spatially representative global estimates.",
+    "Global coverage of source rows does not independently verify unique IDs across files or physical fire risk.",
+    "Mapped inventory is not a building census; coarse historical fire-weather exposure is not predicted burned area or damage.",
+    "Unknown hazard support and ambiguous/unassigned countries remain explicit."
+  ]
+}
