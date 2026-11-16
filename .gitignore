@@ -14,3 +14,6 @@ data/source/global/*.parquet
 data/global_ids/
 results/global/
 review/aws_runtime/
+atlas/node_modules/
+atlas/output/
+data/atlas-wildfire-site/

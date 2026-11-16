@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f7f8f5"><title>Building Wildfire Atlas · Global Building Exposure</title>
+  <style>__CSS__</style>
+</head>
+<body>
+<main id="atlas">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div><strong>Building Wildfire Atlas</strong><span>Global buildings · Fire-weather screening</span></div></div>
+    <div class="edition">2026-10-21.0 <span>Research edition</span></div>
+    <nav class="header-actions" aria-label="Map actions"><button id="world-button">World</button><button id="sgp-button">Singapore</button><button id="panel-button" aria-expanded="true">Layers</button><button id="present-button" aria-pressed="false">Present</button><button id="fullscreen-button">Full screen</button><button id="share-button">Copy view</button></nav>
+  </header>
+  <div id="map" aria-label="Zoomable global building fire-weather atlas"></div>
+  <aside id="sidebar" aria-label="Country results, map layers and selected records">
+    <div class="intro"><div class="eyebrow">GLOBAL → COUNTRY → BUILDING</div><h1>Explore fire-weather exposure.</h1><div class="scope-note">Historical weather screening · not a predicted burn footprint</div><p>Choose a country and map view. Zoom in to inspect original building points.</p></div>
+    <label class="field scenario-field">Map view<select id="rp-select"><option value="composite" selected>Composite · source four classes</option><option value="2">2-year · raw FWI grid</option><option value="10">10-year · raw FWI grid</option><option value="30">30-year · raw FWI grid</option></select><span id="scenario-note" class="scenario-note"></span></label>
+    <label class="field">Country / territory<select id="country-select"><option value="WORLD">Global overview</option></select></label>
+    <div class="field-pair"><label class="field"><span id="band-label">Exposure band</span><select id="hazard-select"><option value="medium_high">Medium + high</option><option value="high" selected>High</option><option value="medium">Medium</option><option value="low">Low</option><option value="very_low">Very low</option><option value="unknown">Unknown</option></select></label><label class="field">Composite map metric<select id="metric-select"><option value="share">% of mapped points</option><option value="count">Building count</option></select></label></div>
+    <section class="country-summary" aria-labelledby="summary-title"><div class="section-head"><h2 id="summary-title">Global</h2><span id="summary-status">Checked</span></div><div class="hero-number" id="summary-value">—</div><div id="summary-context" class="secondary"></div><div class="class-stack" id="class-stack" aria-hidden="true"></div><div id="class-table"></div></section>
+    <label class="field city-field">City shortcut · zoom to a neighbourhood<select id="city-select"><option value="">Choose a city</option></select></label>
+    <details class="layers" open><summary>Map layers</summary><div class="layer-list">
+      <label><input type="checkbox" id="layer-country" checked><span>Country results<span class="hint">Overview shares / counts</span></span></label>
+      <label><input type="checkbox" id="layer-heat" checked><span>Global fire-weather grid<span class="hint">Appears when zoomed in · native 0.5° · ~55 km N–S</span></span></label>
+      <label><input type="checkbox" id="layer-buildings" checked><span>Global building footprints<span class="hint">Same-release inspection tiles · loaded on demand</span></span></label>
+      <label><input type="checkbox" id="layer-points" checked><span>Original building points<span class="hint">By neighbourhood window · Singapore fully retained</span></span></label>
+      <label><input type="checkbox" id="layer-basemap" checked><span>Street basemap<span class="hint">OpenStreetMap · requires internet</span></span></label>
+    </div></details>
+    <section id="inspector" aria-label="Selected record"><div class="section-head"><h2 id="inspector-title">Select a feature</h2><button id="clear-selection" class="quiet" hidden>Clear</button></div><div id="inspector-body" class="secondary">Select a country for totals, or a building or fire-weather cell for source data.</div><button id="export-record" hidden>Export selected record</button></section>
+    <div class="sidebar-foot"><button class="text-button" id="methods-button">Methods &amp; sources ↗</button><a href="https://github.com/jianzbit/indicator-modelled-wildfire-hazard/blob/codex/review-singapore-pilot/docs/GLOBAL_RESULTS.md" target="_blank" rel="noopener">Private GitHub results ↗</a><span>Historical model · scientific review pending</span></div>
+  </aside>
+  <div class="map-heading"><span class="map-kicker" id="map-kicker">WORLD / GLOBAL OVERVIEW</span><h2 id="map-title">Buildings &amp; fire-weather conditions</h2><label class="scenario-switch">Map view<select id="rp-map-select" aria-label="Map view"><option value="composite" selected>Composite · RP2 / 10 / 30</option><option value="2">2-year FWI</option><option value="10">10-year FWI</option><option value="30">30-year FWI</option></select></label></div>
+  <div class="map-legend" id="legend" aria-label="Map legend"></div>
+  <div class="load-status" id="load-status" role="status">Opening the atlas…</div>
+  <footer class="map-footer"><span id="viewport-status">Global total: 2,533,842,612 unique building records</span><span id="coordinates">—</span></footer>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="methods-dialog"><div class="dialog-head"><h2>Methods &amp; sources</h2><button id="close-methods">Close</button></div><div class="method-content">
+    <p><strong>Completed global calculation:</strong> all 512 pinned Overture 2026-10-21.0 building fragments, 2,533,842,612 mapped points. Exact full-width ID audit passed with zero duplicates. The 219 territorial country rows retain the global run's source membership. Unassigned and overlapping-country points remain in global totals. Simplified display boundaries do not reassign buildings.</p>
+    <p><strong>Composite classes:</strong> high if 2-year FWI &gt;30; otherwise medium if 10-year FWI &gt;20; otherwise low if 30-year FWI &gt;15; otherwise very low on qualified support. Threshold equality stays in the lower class. All three values must be positive, finite and nondecreasing. Ambiguous zeros, return-level inversions and missing support stay unknown. This joint qualification is an explicit conservative analyst policy.</p>
+    <p><strong>Raw FWI views:</strong> the 2-, 10- and 30-year choices change the displayed native FWI grid and highlight that period's source value in record inspection. FWI is dimensionless. These continuous views introduce no additional hazard bins. Country statistics, point classes and point filters continue to use the composite definition; they are not single-RP country exposure estimates. A return period describes a weather return level, not a wildfire footprint or a damage probability.</p>
+    <p><strong>Interpretation:</strong> 76.81% of this mapped inventory satisfies the source High fire-weather rule. The source report's own Figure 9 has broad High regions. Its sections 2.1 and 4 explain that FWI omits local fuel amounts and ignition probability. This atlas does not model fire spread, fuel continuity, building vulnerability or suppression. It cannot identify which buildings a wildfire will reach. Historical source baseline: 1981–2016. Native delivered support: 0.5° × 0.5° (about 55 km north–south); zooming adds no hazard resolution.</p>
+    <p><strong>Original building points:</strong> all 235,731 Singapore records are retained locally. Elsewhere, neighbourhood requests read full unclipped same-release GeoParquet polygons and calculate point-on-surface without sampling. Limits: zoom ≥15, viewport ≤16 km², 12 fragments, 96 MB and 250,000 candidate geometries. Grey footprints are external inspection previews; they are not counted. Window counts are not national totals. Source failures are shown and no different release is substituted.</p>
+    <p><strong>Shares and unknowns:</strong> this map uses all retained mapped points as its percentage denominator, including unknowns. Global classification coverage is 95.01%; the remaining 4.99% stays unknown. This inventory is not a complete physical building census. Results remain exploratory and owner private, pending scientific/product review, with no BIT merge.</p>
+    <ul><li><a href="https://datacatalog.worldbank.org/search/dataset/0066912/global-wildfire-hazard" target="_blank" rel="noopener">World Bank / CSIRO Global Wildfire Hazard</a></li><li><a href="https://datacatalogfiles.worldbank.org/ddh-published/0066912/DR0095597/THhazardclass_Wildfire_CSIRO.pdf" target="_blank" rel="noopener">CSIRO technical report · Table 3 and Figure 9</a></li><li><a href="https://docs.overturemaps.org/examples/overture-tiles/" target="_blank" rel="noopener">Overture data and inspection previews</a></li><li>Display: Natural Earth / @d3-maps/atlas, OpenFreeMap / OpenMapTiles / OpenStreetMap. Engine: MapLibre GL JS, PMTiles, Hyparquet and JSTS. Third-party licence notices are retained.</li></ul>
+  </div></dialog>
+</main>
+<script type="application/json" id="atlas-data">__ATLAS_DATA__</script>
+<script>window.ATLAS_POINT_WORKER=__POINT_WORKER__;window.ATLAS_MAP_WORKER=__MAP_WORKER__;window.ATLAS_OFFLINE_VALUES=null;</script>
+<script>__APP__</script>
+</body></html>

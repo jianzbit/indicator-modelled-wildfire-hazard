@@ -24,6 +24,12 @@ The global computation completed on **15 November 2026 at 03:10 UTC (14 November
 
 Read [global method, validation and AWS execution](docs/GLOBAL_RUN.md), [the reviewed AWS plan snapshot](review/aws_plan.json), and [the source manifest](data/source/global/building_manifest.json). All development remains in this private personal repository; the draft PR is not merged into BIT.
 
+## Interactive map
+
+[Building Wildfire Atlas](atlas/README.md) reuses the extreme-heat map's country/city navigation, neighbourhood building points, layers, point inspection/export and shareable views. Open the generated local preview at `http://127.0.0.1:8790/` after starting `scripts/serve_atlas.py`. Source and QA receipts stay private in this repository.
+
+The default statistics use the reviewed **composite fire-weather** definition. The 2-, 10- and 30-year options switch the raw FWI grid; country statistics and point classes remain composite, as labelled in the interface. These raw views do not claim RP wildfire footprints or physical building risk. See [atlas validation](review/atlas/engine-payload-audit.json) and [independent live-window checks](review/atlas/live-window-validation.json).
+
 ## Earlier common-threshold comparison
 
 [The RP2/RP10/RP30 comparison](docs/RETURN_PERIOD_COMPARISON.md) uses the same **FWI > 20** numerical cutoff, inventory, common valid cohort, map extent and colors. This common cutoff is an analyst comparison setting; it is **not** an official uniform hazard classification. The original source-integrated indicator uses different FWI thresholds for the three return periods.

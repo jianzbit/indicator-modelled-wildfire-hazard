@@ -1,0 +1,13 @@
+{
+  "reference_repository": "jianzbit/indicator-extreme-heat-modelled",
+  "reference_source_root": "atlas/ in the owner-private extreme-heat repository",
+  "reference_sources_sha256": {
+    "src/app.js": "52ffff3315e4b17ff7f0e012241e2536392a887708b7e3463736afaf9b55476b",
+    "src/index.html": "ac52f2fb7a4ba0f38bb4a5ae6e41e11a5bd9f392641bc685369d7257469a177f",
+    "src/style.css": "b429152f6f5280af1ab3bc17fbcfc2698f1ce0c1e1d6d8b75bb98f55285f3a40",
+    "src/point-worker.js": "e4f5497729e77391c6a9f8d65f074c07156e5efd584b35641fe221cc642a4e98",
+    "src/point-engine.js": "6c28001df3d2ae7d6f3d7fe10c21d4bf8db9c6f49ed573770f7b5cae10563145",
+    "package-lock.json": "f4c62eee0dc83a131ae9a831dfc0d5b4e73d0b28ab7d4d28e92816ab3673d994"
+  },
+  "display_note": "Reference interaction/style, display geography, city coordinates and the same-release STAC fragment bounds are reused; heat measurements and heat country statistics are not included."
+}
