@@ -18,10 +18,10 @@ The preparation step requires the retained, hash-locked country snapshot, Singap
 npm ci --prefix atlas
 .venv/bin/python scripts/build_atlas_data.py
 .venv/bin/python scripts/build_atlas_site.py
-.venv/bin/python scripts/serve_atlas.py --port 8790
+.venv/bin/python scripts/serve_atlas.py --port 8790 --background
 ```
 
-Open `http://127.0.0.1:8790/`. The server exposes only `atlas/output`, binds to loopback, and does not serve the repository or AWS configuration. It uses a different port from the existing reference maps. Stop with Ctrl-C when finished. `atlas/output/index.html` is also a standalone saved copy containing all scientific display payloads and workers; the street basemap is disabled when opened from a file, and other-country source points still need internet.
+Open `http://127.0.0.1:8790/`. The server exposes only `atlas/output`, binds to loopback, and does not serve the repository or AWS configuration. It uses a different port from the existing reference maps. Background mode starts an independent process with its log/PID under ignored `tmp/` and returns only after the health endpoint responds. Repeating the command reuses the live atlas instead of spawning duplicates. This keeps the map available after the launching chat command ends; run it again after a computer restart. Omit `--background` for a foreground server that stops with Ctrl-C. `atlas/output/index.html` is also a standalone saved copy containing all scientific display payloads and workers; the street basemap is disabled when opened from a file, and other-country source points still need internet.
 
 The build uses the pinned platform esbuild binary directly through Python, so it does not need Node in PATH once the dependencies are installed. The generated ~12.5 MB HTML, installed dependencies and temporary input/case assets are ignored by Git. Source, vendor snapshots, output hashes and QA receipts stay in this private repository.
 
