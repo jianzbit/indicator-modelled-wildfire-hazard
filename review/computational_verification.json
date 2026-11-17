@@ -1,0 +1,41 @@
+{
+  "status": "passed_computational_checks",
+  "tests": {
+    "status": "passed",
+    "total": 33,
+    "passed": 33,
+    "skipped": 0,
+    "junit_sha256": "0cef22998b1f79dad26ae9c63482b791026e695be2a3ba7fa4eafae5574bf4f0",
+    "scope": "Caller-executed tests; no independent Forge execution claimed."
+  },
+  "mapped_buildings": 235731,
+  "input_files_verified": 5,
+  "input_lock_sha256": "d9629a6d2be774d7e73181d1ad4212b9284ae92e3e8cc62d7784b1ffd5f52a98",
+  "output_sha256": {
+    "results/singapore_summary.json": "086d8da7ca9f9b2e193904b61c8746b72ccb344dcdd9b9290a3cb1bc5b7446de",
+    "results/singapore_cells.csv": "63d96ddccecdd3771bd19d9ed6f9bd64b1954704e000fa46c9dd10589e4dc48c",
+    "results/singapore_points.parquet": "c3bda05a7670d2acf1d771c33e8544ef104e7a9f3c7cccf368ff6ff81c3af10a"
+  },
+  "code_sha256": {
+    "scripts/audit_sources.py": "7d3f0e86f75dd107a8ae6e2584f5475bbdf4e4cf8943fc311b128bb544c0e91e",
+    "scripts/compare_return_periods.py": "27f09693bd605fa8352037843e34b436dd0fb59acea471216bd52d002d145845",
+    "scripts/fwi_threshold.py": "20f3786d64fa9daa145bbda7a4cc93337d7fd59d1ce383348e9be5a0963d3696",
+    "scripts/map_singapore.py": "10c5d81223537fc4a16c8ca3e796707c499a8b2098c302171889358e1515fb0a",
+    "scripts/run_singapore.py": "d1165ad7e45e94661866a5ac3e493bae13e0df7fad571ecdf079d84b1747cd34",
+    "scripts/verify_pilot.py": "3a29c0b00af11543d021da9abb505c04bd796a2cf503b3d6bb253111c0144503",
+    "scripts/write_pilot_report.py": "97f1ce22e80772745a205127062b10241c2a7ca6295790e70a777ac9a5e344df",
+    "scripts/download_singapore.sh": "1ca2892b0a221793fe44dfdcafb11c5aeb649a74a572237a8ea6e37520cc523f",
+    "scripts/review_pilot.sh": "9975f65411b1b3588171d89327cc30dfaebdac96542dbe19ab1f29a9b0ed333c",
+    "tests/test_fwi_threshold.py": "a8889b03a31b9f313d1db5b24da372f74e1009094185fafb7d4b8ce0811f2876",
+    "tests/test_pilot.py": "29e387fabd2d24db5ed2a702995ef323ed3076c781d574cf4cfaaa1a7376e896",
+    "tests/test_verification.py": "ea18d370ad8f4313524eb4a01ebaafc0c09bc9734922a1aabef0bc2b962da25d",
+    "config/input_lock.json": "d9629a6d2be774d7e73181d1ad4212b9284ae92e3e8cc62d7784b1ffd5f52a98",
+    "config/sources.json": "5ba493622ffffd753ea1d0c219505112d8d0076c556c4977c0f3e19b7149eeb9",
+    "requirements-map.lock.txt": "855049ca2d46641a546959d52e98799622fd1211e32456d87a6c78d51c4252fd",
+    "requirements-pilot.lock.txt": "dfbe7633f44cd5c86ac763798755be41ec8a570b2425a753dcc319fd268929b3",
+    "requirements-source-audit.txt": "172e9ac1e2fee27cbad9a1ac0d62b903960e8c86e287f1c8f9851def49c70afd"
+  },
+  "scientific_validation": "not_established",
+  "forge_formal_commit_review": "unavailable_untracked_personal_repository",
+  "bit_merge": "not_performed"
+}

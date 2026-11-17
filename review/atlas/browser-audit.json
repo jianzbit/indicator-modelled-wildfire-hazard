@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "scope": "Actual Codex in-app browser interactions on the local atlas. Desktop QA only; not physical fire-risk validation.",
+  "checks": [
+    {
+      "name": "Singapore composite counts and share",
+      "result": "235,731 mapped points; medium 230,885 =97.94%; low 4,846. All source points retained; current viewport counts remain separately labelled."
+    },
+    {
+      "name": "Raw FWI view switch",
+      "result": "Same Singapore ID 331f5204-e26f-4973-9b26-9af3e03492bb, coordinates and composite medium class; displayed RP2/RP10/RP30 values 12.78/21.07/26.37 FWI. Country share unchanged."
+    },
+    {
+      "name": "Unknown support",
+      "result": "ARE high endpoint unavailable; 1,277,354 mapped points entirely unknown. No zero-risk claim."
+    },
+    {
+      "name": "Live Atlanta points",
+      "result": "Browser city shortcut loads 322 full-geometry original points in its viewport; exact source ID, coordinates, native cell, all three FWI values and receipt inspectable."
+    },
+    {
+      "name": "Class filter",
+      "result": "Selecting Medium in the all-High Atlanta viewport reduces displayed original points to zero; All points restores the full viewport frame."
+    },
+    {
+      "name": "Metric selector",
+      "result": "USA High count 115,360,930; share 74.03%. USA medium+high 151,932,725 /155,821,348 =97.50%."
+    },
+    {
+      "name": "Presentation and source dialog",
+      "result": "Presentation toggles and returns; source dialog explicitly identifies composite statistics, raw FWI views, unknowns, 0.5-degree support and weather-only scope."
+    },
+    {
+      "name": "Record export",
+      "result": "Downloaded actual original-point JSON with full GERS ID, coordinates, source fragment, native cell, composite class, return levels and qualification."
+    },
+    {
+      "name": "URL restore",
+      "result": "Fresh navigation restores the supplied camera, USA, composite, medium+high, share and all-point filter. Same-page hash change to RP30 updates the raw FWI view and retains the composite country share."
+    }
+  ],
+  "global_method": "CSIRO source-integrated classes only; raw-RP views do not change country statistics or point classes.",
+  "source_data_sha256": "3eb44d85e5f68842335022cb3c2ad447e1b75645c9379666668e367d9067a14a",
+  "screenshots": [
+    "preview-singapore.png",
+    "preview-atlanta.png"
+  ],
+  "private_only": true,
+  "checked_at_utc": "2026-11-16T06:34:30.899804+00:00",
+  "final_html_sha256": "2b11bd3e0928de60b817ac72591730f980860829ff75eeca00d2fb9446e9aa6c",
+  "final_atlanta_view": {
+    "longitude": -84.36603,
+    "latitude": 33.74394,
+    "zoom": 16.13,
+    "country": "USA",
+    "grid": "composite",
+    "class": "medium_high",
+    "metric": "share",
+    "original_points_loaded_in_browser_view": 480
+  },
+  "browser_errors_or_warnings": [],
+  "final_export": {
+    "source_ID": "b66a98d8-bd97-4656-8019-e204944a4ed1",
+    "native_cell": 59951,
+    "class": "high",
+    "FWI": {
+      "2": 42.22632598876953,
+      "10": 56.66322326660156,
+      "30": 62.13375473022461
+    },
+    "units": "dimensionless"
+  },
+  "screenshot_sha256": {
+    "preview-singapore.png": "a475d5babaabb15029eec8c2d3a6d162408e9bb9569f31060e9daee652e70301",
+    "preview-atlanta.png": "31460bf837113f4f76d8ec3d90e2c9416b7acaa39a9151a7e1e97b5158fc7ec7"
+  }
+}

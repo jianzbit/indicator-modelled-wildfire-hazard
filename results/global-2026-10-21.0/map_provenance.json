@@ -1,0 +1,34 @@
+{
+  "complete": true,
+  "summary_sha256": "d3c1ad397c792cad11d3f4fb3d496aa07dbe0a4ccac1b503b406e4c7d63d2c76",
+  "counts_sha256": "e1b1bdf3090bdd88093ca9fc550ab8eb1649bdfa54f1a3976bd97583199994fa",
+  "renderer_sha256": "c9eef48c0c4a55518fea7f6d234e32059fabaf0c85a3773d18e37cf568773f12",
+  "countries_sha256": "c5e56fb120135da343762a62f4db7e92953279994f5c59308731ce08db513282",
+  "outputs": [
+    {
+      "name": "global_fire_weather_exposure.png",
+      "bytes": 365927,
+      "sha256": "82e4d3a3cd27be7ec73759cbe00aef52500eb1a2d60237ee09738e95ea1a924b"
+    },
+    {
+      "name": "global_fire_weather_exposure.svg",
+      "bytes": 1008971,
+      "sha256": "d2888884c47584d8ff2fc36fa652ca2b2e0d8794bb591f8ac834d6dc1faa6c54"
+    },
+    {
+      "name": "cell_counts.csv",
+      "bytes": 987055,
+      "sha256": "dbb15c152cd067ddc5205bb21e75cd98928155a9bd176a62cd0f74445723bba2"
+    },
+    {
+      "name": "global_building_counts_native_grid.tif",
+      "bytes": 159031,
+      "sha256": "fd88510b128a777fd6309316062015adf9e2b5ee7e9b2f0b608164f00ee083bc"
+    },
+    {
+      "name": "global_fire_weather_classes_native_grid.tif",
+      "bytes": 10841,
+      "sha256": "287f78da993537158f27f0ee77dacb0e2acdbb0a6f1f062ad1b30ef279cde507"
+    }
+  ]
+}

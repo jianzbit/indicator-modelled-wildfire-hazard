@@ -42,6 +42,12 @@ def audit(root):
         })
     if any(grid != grids[0] for grid in grids[1:]):
         raise ValueError("Source grids differ: align and review before any overlay.")
+    size, scale, tiepoint, keys = grids[0]
+    scalar_keys = {keys[i]: keys[i+3] for i in range(4, len(keys), 4) if keys[i+1] == 0 and keys[i+2] == 1}
+    if scalar_keys.get(2048) != 4326 or scalar_keys.get(1025) != 1:
+        raise ValueError("Expected geographic EPSG:4326 PixelIsArea source metadata.")
+    west = tiepoint[3] - tiepoint[0]*scale[0]
+    north = tiepoint[4] + tiepoint[1]*scale[1]
     positive = np.logical_and.reduce([np.isfinite(a) & (a > 0) for a in arrays.values()])
     any_positive = np.logical_or.reduce([a > 0 for a in arrays.values()])
     inversion_size = np.maximum(arrays[2] - arrays[10], arrays[10] - arrays[30])
@@ -67,8 +73,8 @@ def audit(root):
         "buildings_processed": 0, "building_counts": None,
         "layers": layers,
         "grid": {"crs": "EPSG:4326", "pixel_is_area": True,
-                 "bounds": [-180.3125, -58.25, 179.6875, 75.25],
-                 "delivered_spacing_degrees": [0.5, 0.5],
+                 "bounds": [west, north-size[1]*scale[1], west+size[0]*scale[0], north],
+                 "delivered_spacing_degrees": scale[:2],
                  "upstream_spacing_reported_degrees_lat_lon": [0.5, 0.66],
                  "resampling_method": "not_verified"},
         "joint_checks": {

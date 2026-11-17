@@ -1,0 +1,26 @@
+{
+  "projection": "EPSG:32648",
+  "all_points": 235731,
+  "main_view_points": 235728,
+  "eastern_context_points": 3,
+  "downsampling": false,
+  "class_counts": {
+    "high": 0,
+    "medium": 230885,
+    "low": 4846,
+    "very_low": 0,
+    "unknown": 0
+  },
+  "point_sha256": "c3bda05a7670d2acf1d771c33e8544ef104e7a9f3c7cccf368ff6ff81c3af10a",
+  "boundary_sha256": "ff7029cd2728e842ce73e172e0ed13d30c310d68314ae68bb22348a74cc803e4",
+  "script_sha256": "10c5d81223537fc4a16c8ca3e796707c499a8b2098c302171889358e1515fb0a",
+  "matplotlib": "3.11.2",
+  "outputs": {
+    "singapore_fire_weather_map.png": "48169537d95a15597aeadee116631d4071defde534ef18699eeced4200cdf0c7",
+    "singapore_fire_weather_map.svg": "6b5ebaf2831d70af82ec1d32fd483df9d431fa8faf60754e85b987752ce39351"
+  },
+  "return_period_years": null,
+  "common_fwi_threshold": null,
+  "comparison": null,
+  "source_scope": "Native delivered FWI grid and complete audited point inventory; common-threshold comparisons are analyst-defined, not official combined hazard classes or fire/damage probabilities."
+}

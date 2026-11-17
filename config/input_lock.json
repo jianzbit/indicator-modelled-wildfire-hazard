@@ -1,0 +1,57 @@
+{
+  "basis": "Content hashes match the original Singapore pilot manifest at 98d82b7. Acquisition semantics were checked during review; sidecar timestamps and machine-local paths are not data identity. Sidecars are local assertions, not independent publisher authentication. Byte-identical replay requires the retained raw extracts.",
+  "files": [
+    {
+      "path": "data/source/singapore-region-buildings.parquet",
+      "bytes": 191023826,
+      "sha256": "022b558cb532348fd48bb644e2d699eb02998bb3f0928e23f09b266e838cf5e6"
+    },
+    {
+      "path": "data/source/singapore-region-division-areas.parquet",
+      "bytes": 7767093,
+      "sha256": "ff7029cd2728e842ce73e172e0ed13d30c310d68314ae68bb22348a74cc803e4"
+    },
+    {
+      "path": "data/source/csiro_wf_max_fwi_rp2.tif",
+      "bytes": 241376,
+      "sha256": "82c3930b15cb4b313fe96abb19e44f620c271628dbd242102950e12fcab089a7"
+    },
+    {
+      "path": "data/source/csiro_wf_max_fwi_rp10.tif",
+      "bytes": 240294,
+      "sha256": "79fc7a15f30b19ecaf5b20082fef1d5af9c3690b5e776bf9e81383955864bbab"
+    },
+    {
+      "path": "data/source/csiro_wf_max_fwi_rp30.tif",
+      "bytes": 240181,
+      "sha256": "a61a1620c6106c10abe0cdf36156068deed48c978714536c079bc1c671b0e591"
+    }
+  ],
+  "source_config_sha256": "5ba493622ffffd753ea1d0c219505112d8d0076c556c4977c0f3e19b7149eeb9",
+  "acquisition_states": {
+    "data/source/singapore-region-buildings.parquet": {
+      "last_release": "2026-10-21.0",
+      "theme": "buildings",
+      "type": "building",
+      "bbox": {
+        "xmin": 103.0,
+        "ymin": 0.8,
+        "xmax": 105.0,
+        "ymax": 1.8
+      },
+      "backend": "geoparquet"
+    },
+    "data/source/singapore-region-division-areas.parquet": {
+      "last_release": "2026-10-21.0",
+      "theme": "divisions",
+      "type": "division_area",
+      "bbox": {
+        "xmin": 103.0,
+        "ymin": 0.8,
+        "xmax": 105.0,
+        "ymax": 1.8
+      },
+      "backend": "geoparquet"
+    }
+  }
+}

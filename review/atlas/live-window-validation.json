@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "reference": "Independent DuckDB range/predicate reads, Shapely/GEOS unclipped point-on-surface and retained original CSIRO rasters",
+  "queries": [
+    {
+      "city": "Atlanta",
+      "source_fragments": [
+        "00049"
+      ],
+      "original_points": 192,
+      "all_IDs_match": true,
+      "all_native_cells_and_composite_classes_match": true,
+      "maximum_coordinate_difference_degrees": 0,
+      "worker_receipt": {
+        "release": "2026-10-21.0",
+        "fragments": [
+          "00049"
+        ],
+        "candidates": 220,
+        "invalid": 0,
+        "transferred": 3816043,
+        "seconds": 2.311088792,
+        "selection": "original unclipped polygon point-on-surface in half-open viewport; no sampling",
+        "country_assignment": "viewport-only; not recomputed national statistics"
+      }
+    },
+    {
+      "city": "Toronto",
+      "source_fragments": [
+        "00062"
+      ],
+      "original_points": 25,
+      "all_IDs_match": true,
+      "all_native_cells_and_composite_classes_match": true,
+      "maximum_coordinate_difference_degrees": 0,
+      "worker_receipt": {
+        "release": "2026-10-21.0",
+        "fragments": [
+          "00062"
+        ],
+        "candidates": 39,
+        "invalid": 0,
+        "transferred": 4579376,
+        "seconds": 0.955650083,
+        "selection": "original unclipped polygon point-on-surface in half-open viewport; no sampling",
+        "country_assignment": "viewport-only; not recomputed national statistics"
+      }
+    }
+  ],
+  "scope": "Complete small viewport frames, not national recomputation or physical wildfire-risk validation."
+}

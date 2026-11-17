@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "geometry_reference": "Shapely/GEOS on retained original Singapore geometries and synthetic edge cases",
+  "geometry_cases": 5010,
+  "coordinate_mismatches_at_1e12": 0,
+  "maximum_coordinate_difference_degrees": 0,
+  "native_cell_and_seam_mismatches": 0,
+  "unsupported_geometry_mismatches": 0,
+  "native_FWI_cells_compared": 192240,
+  "native_class_mismatches": 0,
+  "singapore_records_checked": 235731,
+  "singapore_unique_IDs": 235731,
+  "singapore_cell_mismatches": 0,
+  "singapore_composite_counts_match": true,
+  "all_country_and_diagnostic_totals_match": true,
+  "strict_threshold_edge_mismatches": 0,
+  "atlas_data_sha256": "3eb44d85e5f68842335022cb3c2ad447e1b75645c9379666668e367d9067a14a",
+  "scope": "Computational/data presentation checks, not independent wildfire-risk validation."
+}

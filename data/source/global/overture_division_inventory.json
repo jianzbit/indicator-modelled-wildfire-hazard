@@ -1,0 +1,45 @@
+{
+  "release": "2026-10-21.0",
+  "files": [
+    {
+      "key": "release/2026-10-21.0/theme=divisions/type=division_area/part-00000-d97cde63-9be2-55c6-8b16-c60d627c9ab7-c000.zstd.parquet",
+      "bytes": 767200601,
+      "etag": "a76b60f5de7713cdb3708f9b6f6cf1ee-12"
+    },
+    {
+      "key": "release/2026-10-21.0/theme=divisions/type=division_area/part-00001-749d4f52-020c-56d1-a7b6-b52cc598af16-c000.zstd.parquet",
+      "bytes": 560177995,
+      "etag": "b36a39eedc71db4b20eae56ac35ae09e-9"
+    },
+    {
+      "key": "release/2026-10-21.0/theme=divisions/type=division_area/part-00002-78492e75-1dd3-5fab-a54d-395730d5c814-c000.zstd.parquet",
+      "bytes": 660566023,
+      "etag": "ef5aa7e643be19d7a6fa8185e3ccec18-10"
+    },
+    {
+      "key": "release/2026-10-21.0/theme=divisions/type=division_area/part-00003-76e6c7db-a24c-5a40-90b3-3aa57a8ac9e6-c000.zstd.parquet",
+      "bytes": 678356508,
+      "etag": "9dea234618701498784385449c2ca2f9-11"
+    },
+    {
+      "key": "release/2026-10-21.0/theme=divisions/type=division_area/part-00004-737927c7-855e-5cea-81d9-d3a6f04d609f-c000.zstd.parquet",
+      "bytes": 473214272,
+      "etag": "7a9220c2cda8088ef3a768e70e3d5272-8"
+    },
+    {
+      "key": "release/2026-10-21.0/theme=divisions/type=division_area/part-00005-25fd3ec7-a1c8-5e7c-be12-ad40c12b72c8-c000.zstd.parquet",
+      "bytes": 186047746,
+      "etag": "813438373087e47897c27d4f90adf1c3-3"
+    },
+    {
+      "key": "release/2026-10-21.0/theme=divisions/type=division_area/part-00006-40e7b5b5-ea5a-50b5-92fa-af0ec90581dd-c000.zstd.parquet",
+      "bytes": 669259042,
+      "etag": "333f83cd2e90c7b96f397a4992da638e-10"
+    },
+    {
+      "key": "release/2026-10-21.0/theme=divisions/type=division_area/part-00007-d6e7a745-606f-5e85-9ffb-393dbdae0728-c000.zstd.parquet",
+      "bytes": 580792064,
+      "etag": "8c87eb42f369a95620a0e92bf51c3594-9"
+    }
+  ]
+}

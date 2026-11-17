@@ -1,0 +1,53 @@
+{
+  "state": "running",
+  "observed_at_utc": "2026-11-14T21:27:47.496249+00:00",
+  "instance_id": "i-0d3fac8f0afc7d091",
+  "instance_type": "m7i-flex.large",
+  "region": "us-west-2",
+  "account_plan": "FREE",
+  "account_upgraded": false,
+  "attempt_budget_credit_usd": 5,
+  "max_24h_compute_ebs_ipv4_estimate_usd": 2.8127605479452056,
+  "termination_schedule": {
+    "state": "ENABLED",
+    "expression": "at(2026-11-15T21:18:14)",
+    "timezone": "UTC",
+    "instance_id": "i-0d3fac8f0afc7d091"
+  },
+  "stack_name": "jianzbit-wildfire-393c6cbd38",
+  "artifact_prefix": "s3://jianzbit-wildfire-884776996556-usw2/20261114-global-8083c31e-393c6cbd/",
+  "source_commit": "7ada5a879093b441b41eaa9097a72253744960fd",
+  "bundle_sha256": "393c6cbd385fc286e9ba6f3c562a90e5aba2cbfed60867f9946ef1b9f4ffe6e0",
+  "reviewed_plan_sha256": "8e19bf7ccf1759f8fc11928ca20cb84249218f187ba1fa3ab5a0ff967589b850",
+  "cloud_local_code_hashes_match": true,
+  "cloud_runtime": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.1",
+    "shapely": "2.2.0",
+    "GEOS": "3.14.1",
+    "rasterio": "1.5.2",
+    "GDAL": "3.12.2"
+  },
+  "cloud_tests": {
+    "tests": 11,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 1,
+    "passed": 10
+  },
+  "progress_snapshot": {
+    "status": "partial_global_run",
+    "completed_shards": 6,
+    "total_shards": 512,
+    "source_rows_expected": 2533842612,
+    "source_rows_processed": 30085758,
+    "source_row_progress_percent": 1.1873570148957617,
+    "independent_computational_sample_points": 768,
+    "country_cache_sample_points": 768,
+    "peak_worker_rss_bytes": 4670275584,
+    "global_cross_file_distinct_audit": "not_run; relies on published source GERS uniqueness contract",
+    "updated_at_utc": "2026-11-14T21:25:32.108565+00:00"
+  },
+  "scope": "Active owner-private global computation. Snapshot is partial, not a completed global exposure estimate or a physical validation. Exact cross-shard audit and final maps remain pending. No BIT transfer/merge."
+}

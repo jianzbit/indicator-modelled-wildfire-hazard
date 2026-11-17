@@ -1,0 +1,28 @@
+{
+  "manifest_sha256": "8083c31ecc64c0b95f7f04669de52c501e2a50ebafe2e2f494fc3061291cfa97",
+  "countries_sha256": "c5e56fb120135da343762a62f4db7e92953279994f5c59308731ce08db513282",
+  "raster_sha256": {
+    "csiro_wf_max_fwi_rp2.tif": "82c3930b15cb4b313fe96abb19e44f620c271628dbd242102950e12fcab089a7",
+    "csiro_wf_max_fwi_rp10.tif": "79fc7a15f30b19ecaf5b20082fef1d5af9c3690b5e776bf9e81383955864bbab",
+    "csiro_wf_max_fwi_rp30.tif": "a61a1620c6106c10abe0cdf36156068deed48c978714536c079bc1c671b0e591"
+  },
+  "code_sha256": {
+    "scripts/run_global.py": "d1553352cd99d303935432759a4ab25826f2568213a552696726bb92b74fdca5",
+    "scripts/global_preflight.py": "6530a8ad59e29e8a8076ff21cd0556b6c4e4f4b0126760aebbb295bf27d2d0cc",
+    "scripts/run_singapore.py": "d1165ad7e45e94661866a5ac3e493bae13e0df7fad571ecdf079d84b1747cd34",
+    "scripts/audit_global_ids.py": "0796d15c08fcf6ea755b53039565b52f158d617605ef71396930af128648f90b",
+    "config/sources.json": "5ba493622ffffd753ea1d0c219505112d8d0076c556c4977c0f3e19b7149eeb9",
+    "requirements-pilot.lock.txt": "dfbe7633f44cd5c86ac763798755be41ec8a570b2425a753dcc319fd268929b3"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.1",
+    "shapely": "2.2.0",
+    "GEOS": "3.14.1",
+    "rasterio": "1.5.2",
+    "GDAL": "3.12.2"
+  },
+  "point_rule": "Planar Shapely point_on_surface in WGS84; building only; source GERS uniqueness contract.",
+  "global_cross_file_distinct_strategy": "full_uuid128_exact_sort"
+}

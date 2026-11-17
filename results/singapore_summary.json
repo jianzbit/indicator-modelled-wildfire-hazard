@@ -21,6 +21,10 @@
   "query_rows": 1301465,
   "query_unique_ids": 1301465,
   "query_exclusion_ledger": {
+    "missing_id": 0,
+    "identical_duplicate_rows": 0,
+    "unreadable_geometry": 0,
+    "invalid_or_nonpolygon_geometry": 0,
     "outside_singapore_territory": 1065734
   },
   "summary": {
@@ -160,6 +164,414 @@
       "mapped_buildings": 2921
     }
   ],
+  "position_sensitivity": {
+    "scenarios": [
+      {
+        "distance_metres": 100,
+        "azimuth_degrees": 0,
+        "class_changes": 216,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 231101,
+            "low": 4630,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 98.0358968485265,
+            "low": 1.9641031514735017,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 231101,
+          "high_or_medium_percent_of_classified": 98.0358968485265,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "shifted_points_outside_country": 4
+      },
+      {
+        "distance_metres": 100,
+        "azimuth_degrees": 90,
+        "class_changes": 0,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 230885,
+            "low": 4846,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 97.94426698228065,
+            "low": 2.0557330177193496,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 230885,
+          "high_or_medium_percent_of_classified": 97.94426698228065,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "shifted_points_outside_country": 0
+      },
+      {
+        "distance_metres": 100,
+        "azimuth_degrees": 180,
+        "class_changes": 342,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 230543,
+            "low": 5188,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 97.79918636072472,
+            "low": 2.2008136392752755,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 230543,
+          "high_or_medium_percent_of_classified": 97.79918636072472,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "shifted_points_outside_country": 0
+      },
+      {
+        "distance_metres": 100,
+        "azimuth_degrees": 270,
+        "class_changes": 0,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 230885,
+            "low": 4846,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 97.94426698228065,
+            "low": 2.0557330177193496,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 230885,
+          "high_or_medium_percent_of_classified": 97.94426698228065,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "shifted_points_outside_country": 3
+      },
+      {
+        "distance_metres": 1000,
+        "azimuth_degrees": 0,
+        "class_changes": 1744,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 232629,
+            "low": 3102,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 98.68409330974713,
+            "low": 1.3159066902528729,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 232629,
+          "high_or_medium_percent_of_classified": 98.68409330974713,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "shifted_points_outside_country": 1099
+      },
+      {
+        "distance_metres": 1000,
+        "azimuth_degrees": 90,
+        "class_changes": 0,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 230885,
+            "low": 4846,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 97.94426698228065,
+            "low": 2.0557330177193496,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 230885,
+          "high_or_medium_percent_of_classified": 97.94426698228065,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "shifted_points_outside_country": 21
+      },
+      {
+        "distance_metres": 1000,
+        "azimuth_degrees": 180,
+        "class_changes": 2914,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 227971,
+            "low": 7760,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 96.70811221264917,
+            "low": 3.2918877873508365,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 227971,
+          "high_or_medium_percent_of_classified": 96.70811221264917,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "shifted_points_outside_country": 0
+      },
+      {
+        "distance_metres": 1000,
+        "azimuth_degrees": 270,
+        "class_changes": 0,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 230885,
+            "low": 4846,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 97.94426698228065,
+            "low": 2.0557330177193496,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 230885,
+          "high_or_medium_percent_of_classified": 97.94426698228065,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "shifted_points_outside_country": 243
+      }
+    ],
+    "ever_changed_buildings": 4658,
+    "scope": "Same baseline inventory; shifted points are not reselected by country. Analyst-chosen scenarios, not calibrated errors or probabilities."
+  },
+  "footprint_sensitivity": {
+    "multiple_class_buildings": 43,
+    "any_high_buildings": 0,
+    "any_high_or_medium_buildings": 230908,
+    "any_unknown_buildings": 0,
+    "footprints_crossing_grid_lines": 152,
+    "scope": "Positive planar intersection area, not boundary touch; separate non-exclusive footprint endpoint, not replacement of the primary representative point."
+  },
+  "threshold_sensitivity": {
+    "scenarios": [
+      {
+        "medium_rp10_threshold_strictly_greater_than": 18,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 235731,
+            "low": 0,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 100.0,
+            "low": 0.0,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 235731,
+          "high_or_medium_percent_of_classified": 100.0,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "class_changes": 4846
+      },
+      {
+        "medium_rp10_threshold_strictly_greater_than": 20,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 230885,
+            "low": 4846,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 97.94426698228065,
+            "low": 2.0557330177193496,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 230885,
+          "high_or_medium_percent_of_classified": 97.94426698228065,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "class_changes": 0
+      },
+      {
+        "medium_rp10_threshold_strictly_greater_than": 22,
+        "summary": {
+          "mapped_buildings": 235731,
+          "classified_buildings": 235731,
+          "unknown_buildings": 0,
+          "class_counts": {
+            "high": 0,
+            "medium": 0,
+            "low": 235731,
+            "very_low": 0,
+            "unknown": 0
+          },
+          "class_percent_of_classified": {
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 100.0,
+            "very_low": 0.0
+          },
+          "classification_coverage_percent": 100.0,
+          "high_or_medium_count": 0,
+          "high_or_medium_percent_of_classified": 0.0,
+          "high_classification_bounds_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "class_changes": 230885
+      }
+    ],
+    "scope": "Medium cutoff 18/20/22 with high=30 and low=15 held fixed. Analyst-chosen definition stress test, not probability, source-error calibration or a change to the source-defined primary cutoff 20."
+  },
+  "method_version": "0.3-reviewed-computation",
+  "input_lock_sha256": "d9629a6d2be774d7e73181d1ad4212b9284ae92e3e8cc62d7784b1ffd5f52a98",
+  "geoparquet_validation": {
+    "singapore-region-buildings.parquet": {
+      "geo_version": "1.1.0",
+      "crs": "WGS84 longitude/latitude",
+      "edges": "planar"
+    },
+    "singapore-region-division-areas.parquet": {
+      "geo_version": "1.1.0",
+      "crs": "WGS84 longitude/latitude",
+      "edges": "planar"
+    }
+  },
+  "acquisition_state_semantics": {
+    "data/source/singapore-region-buildings.parquet": {
+      "last_release": "2026-10-21.0",
+      "theme": "buildings",
+      "type": "building",
+      "bbox": {
+        "xmin": 103.0,
+        "ymin": 0.8,
+        "xmax": 105.0,
+        "ymax": 1.8
+      },
+      "backend": "geoparquet"
+    },
+    "data/source/singapore-region-division-areas.parquet": {
+      "last_release": "2026-10-21.0",
+      "theme": "divisions",
+      "type": "division_area",
+      "bbox": {
+        "xmin": 103.0,
+        "ymin": 0.8,
+        "xmax": 105.0,
+        "ymax": 1.8
+      },
+      "backend": "geoparquet"
+    }
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "shapely": "2.2.0",
+    "GEOS": "3.14.1",
+    "rasterio": "1.5.2",
+    "GDAL": "3.12.2",
+    "pyarrow": "26.0.1"
+  },
+  "code_sha256": {
+    "scripts/run_singapore.py": "d1165ad7e45e94661866a5ac3e493bae13e0df7fad571ecdf079d84b1747cd34",
+    "config/sources.json": "5ba493622ffffd753ea1d0c219505112d8d0076c556c4977c0f3e19b7149eeb9",
+    "requirements-pilot.lock.txt": "dfbe7633f44cd5c86ac763798755be41ec8a570b2425a753dcc319fd268929b3"
+  },
   "source_datasets_buildings_with_each_dataset": {
     "OpenStreetMap": 126039,
     "Google Open Buildings": 81817,

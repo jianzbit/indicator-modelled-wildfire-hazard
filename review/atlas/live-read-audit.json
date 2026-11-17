@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "scope": "Actual source-pinned bounded HTTP range reads through the atlas worker; original points, not tile centroids. Independent full-window GEOS check recorded separately.",
+  "queries": [
+    {
+      "city": "Atlanta",
+      "bounds": [
+        -84.36802999999999,
+        33.74194,
+        -84.36403,
+        33.745940000000004
+      ],
+      "receipt": {
+        "release": "2026-10-21.0",
+        "fragments": [
+          "00049"
+        ],
+        "candidates": 220,
+        "invalid": 0,
+        "transferred": 3816043,
+        "seconds": 2.311088792,
+        "selection": "original unclipped polygon point-on-surface in half-open viewport; no sampling",
+        "country_assignment": "viewport-only; not recomputed national statistics"
+      },
+      "points": 192
+    },
+    {
+      "city": "Toronto",
+      "bounds": [
+        -79.38519,
+        43.65159,
+        -79.38119,
+        43.655590000000004
+      ],
+      "receipt": {
+        "release": "2026-10-21.0",
+        "fragments": [
+          "00062"
+        ],
+        "candidates": 39,
+        "invalid": 0,
+        "transferred": 4579376,
+        "seconds": 0.955650083,
+        "selection": "original unclipped polygon point-on-surface in half-open viewport; no sampling",
+        "country_assignment": "viewport-only; not recomputed national statistics"
+      },
+      "points": 25
+    }
+  ]
+}

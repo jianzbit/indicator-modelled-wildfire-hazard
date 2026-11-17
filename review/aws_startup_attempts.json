@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "stack_name": "jianzbit-wildfire-9b2b1533fa",
+      "instance_id": "i-0436d6c14db961d6f",
+      "status": "bootstrap_failed_and_instance_auto_terminated",
+      "source_global_rows_processed": 0,
+      "account_upgrade": false,
+      "diagnostic": "Instance-initiated shutdown; no result or completion objects; console output unavailable. Exact bootstrap cause not established.",
+      "scratch_volumes_remaining": 0,
+      "correction": "Use official Amazon Linux with preinstalled AWS CLI so dependency-stage errors can be uploaded; explicitly install Python 3.12."
+    }
+  ]
+}

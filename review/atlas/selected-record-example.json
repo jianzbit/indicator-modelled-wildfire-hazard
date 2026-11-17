@@ -1,0 +1,42 @@
+{
+  "id": "b66a98d8-bd97-4656-8019-e204944a4ed1",
+  "x": -84.3653596,
+  "y": 33.7444066,
+  "fragment": "00049",
+  "cell": 59951,
+  "kind": "remote",
+  "release": "2026-10-21.0",
+  "query_receipt": {
+    "release": "2026-10-21.0",
+    "fragments": [
+      "00049"
+    ],
+    "candidates": 507,
+    "invalid": 0,
+    "transferred": 3816043,
+    "seconds": 0.19230000001192094,
+    "selection": "original unclipped polygon point-on-surface in half-open viewport; no sampling",
+    "country_assignment": "viewport-only; not recomputed national statistics"
+  },
+  "fwi": [
+    42.22632598876953,
+    56.66322326660156,
+    62.13375473022461
+  ],
+  "displayed_grid": "composite",
+  "displayed_return_period_years": null,
+  "weather_return_level_annual_exceedance": null,
+  "classification_type": "CSIRO_source_integrated_composite_fire_weather",
+  "fire_weather_class": "high",
+  "unknown_reason": null,
+  "qualification_status": "Qualified support",
+  "fwi_units": "dimensionless",
+  "fwi_baseline": "1981-2016",
+  "fwi_return_levels": {
+    "2": 42.22632598876953,
+    "10": 56.66322326660156,
+    "30": 62.13375473022461
+  },
+  "data_commit": "d4a462ab16613117b115791012c07a3a9ca9a7ac",
+  "qualification": "Composite building counts and point classes remain unchanged in raw RP views. FWI is dimensionless. The native grid is 0.5 degrees. This is historical fire-weather screening, not a predicted wildfire footprint or building damage probability."
+}

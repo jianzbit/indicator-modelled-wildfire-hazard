@@ -1,0 +1,28 @@
+{
+  "observed_at_utc": "2026-11-15T05:24:19.243210+00:00",
+  "instances": {
+    "returncode": 0,
+    "result": []
+  },
+  "volumes": {
+    "returncode": 0,
+    "result": []
+  },
+  "public_ipv4": {
+    "returncode": 0,
+    "result": []
+  },
+  "account_plan": {
+    "returncode": 0,
+    "result": {
+      "accountId": "884776996556",
+      "accountPlanType": "FREE",
+      "accountPlanStatus": "ACTIVE",
+      "accountPlanRemainingCredits": {
+        "amount": 118.84,
+        "unit": "USD"
+      },
+      "accountPlanExpirationDate": "2027-03-08T18:00:13.326000+00:00"
+    }
+  }
+}

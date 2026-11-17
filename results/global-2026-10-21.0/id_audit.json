@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "identity_sha256": "a8a087f85e884591fddc398bb930bc975df78ae96c422df4ba55b8995e350440",
+  "source_rows": 2533842612,
+  "exact_distinct_uuid_ids": 2533842612,
+  "duplicate_extra_rows": 0,
+  "source_parts": 512,
+  "conversion": "Canonical lowercase UUID strings mapped bijectively to their full 128 bits; no truncated/probabilistic hashes.",
+  "method": "Exact UUID-byte radix partition, bounded full-width 128-bit leaf sorts and adjacent equality comparison; different prefixes cannot share an ID.",
+  "max_leaf_bytes_configured": 268435456,
+  "largest_sorted_leaf_bytes": 158557488,
+  "radix_depth_max": 1,
+  "sorted_leaves": 256,
+  "elapsed_seconds": 10494.853450144,
+  "parts_receipt_sha256": "4557f1e1b2d0ecfcc5398afc522d26da7644d69dda5b2fa1c4c13bbcb7d018c2",
+  "auditor_sha256": "0796d15c08fcf6ea755b53039565b52f158d617605ef71396930af128648f90b"
+}

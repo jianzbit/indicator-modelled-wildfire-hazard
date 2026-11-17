@@ -1,0 +1,11 @@
+{
+  "status": "built",
+  "html_bytes": 12546663,
+  "html_sha256": "2b11bd3e0928de60b817ac72591730f980860829ff75eeca00d2fb9446e9aa6c",
+  "atlas_data_sha256": "3eb44d85e5f68842335022cb3c2ad447e1b75645c9379666668e367d9067a14a",
+  "point_worker_bytes": 386753,
+  "map_worker_bytes": 519309,
+  "html_path": "atlas/output/index.html",
+  "native_FWI_and_Singapore_points_embedded": true,
+  "scope": "Owner-private local map and standalone HTML. Composite statistics only, with raw RP2/10/30 grid inspection. No cloud compute or public deployment."
+}
